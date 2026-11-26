@@ -10,6 +10,12 @@
   'use strict';
 
   // ==========================================
+  // Inline Accessible Vector Icons (Theme Toggle)
+  // ==========================================
+  const ICON_MOON = '<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+  const ICON_SUN = '<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+
+  // ==========================================
   // Global Toast Notification Helper
   // ==========================================
   const BhojToast = {
@@ -103,7 +109,7 @@
     const navRoot = document.getElementById('navbar-root');
     if (!navRoot) return;
 
-    // Apply Sticky Root Pattern from EXAMPLES.md
+    // Apply Sticky Root Pattern
     navRoot.className = 'sticky top-0 z-50 w-full bg-[#F7F5F0]/95 backdrop-blur-md border-b border-[#DCD9D0]';
 
     const currentPage = getCurrentPage();
@@ -169,18 +175,18 @@
           </a>
         </nav>
 
-        <!-- Right Utility Actions -->
+        <!-- Right Utility Actions: Exactly 1 primary button ('Donate Food'), clean secondary outline buttons for theme and reset -->
         <div class="hidden sm:flex items-center gap-3 shrink-0">
-          <button id="btn-toggle-theme" type="button" title="Switch Theme (Day Editorial / Night Radar)" aria-label="Toggle theme" class="whitespace-nowrap font-mono text-xs text-[#525B55] hover:text-[#141E18] px-2.5 py-1.5 border border-[#DCD9D0] bg-white rounded cursor-pointer transition-colors flex items-center gap-1.5">
-            <span id="theme-toggle-icon">🌙</span>
+          <button id="btn-toggle-theme" type="button" title="Switch Theme (Day Paper / Night Radar)" aria-label="Toggle theme" class="whitespace-nowrap font-mono text-xs text-[#525B55] hover:text-[#141E18] px-2.5 py-1.5 border border-[#DCD9D0] bg-white hover:bg-[#F7F5F0] rounded cursor-pointer transition-colors flex items-center gap-1.5">
+            <span id="theme-toggle-icon" class="inline-flex items-center">${ICON_MOON}</span>
             <span id="theme-toggle-label" class="hidden lg:inline text-[11px] font-semibold">Night Radar</span>
           </button>
 
-          <button id="btn-reset-demo" type="button" title="Reset sample data for testing" class="whitespace-nowrap font-mono text-xs text-[#525B55] hover:text-[#141E18] px-2.5 py-1.5 border border-[#DCD9D0] bg-white rounded cursor-pointer transition-colors">
+          <button id="btn-reset-demo" type="button" data-action="reset-demo-data" title="Reset sample data for testing" class="whitespace-nowrap font-mono text-xs text-[#525B55] hover:text-[#141E18] px-2.5 py-1.5 border border-[#DCD9D0] bg-white hover:bg-[#F7F5F0] rounded cursor-pointer transition-colors">
             Reset Demo
           </button>
 
-          <a href="donate.html" class="whitespace-nowrap text-xs font-semibold uppercase tracking-wider bg-[#C84B31] hover:bg-[#A83820] text-white px-4 py-2 rounded transition-colors shadow-sm">
+          <a href="donate.html" class="whitespace-nowrap text-xs font-semibold bg-[#C84B31] hover:bg-[#A83820] text-white px-4 py-2 rounded transition-colors shadow-sm">
             Donate Food
           </a>
         </div>
@@ -190,7 +196,7 @@
           <a href="volunteer.html" class="font-mono text-xs text-[#B45309] bg-[#FEF3C7] border border-[#F59E0B]/40 px-2 py-1 rounded">
             ${availableCount} Live
           </a>
-          <button id="mobile-menu-toggle" type="button" aria-expanded="false" aria-label="Toggle Navigation Menu" class="p-2 border border-[#DCD9D0] rounded bg-white text-[#141E18]">
+          <button id="mobile-menu-toggle" type="button" aria-expanded="false" aria-label="Toggle Navigation Menu" class="p-2 border border-[#DCD9D0] rounded bg-white hover:bg-[#F7F5F0] text-[#141E18] transition-colors">
             <svg id="hamburger-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
             <svg id="close-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
           </button>
@@ -211,14 +217,14 @@
           <span class="font-mono text-xs bg-[#FEF3C7] text-[#B45309] px-2 py-0.5 border border-[#F59E0B]/30 rounded">${availableCount} Live</span>
         </a>
         <div class="pt-3 border-t border-[#DCD9D0] flex flex-col gap-2">
-          <button id="mobile-btn-toggle-theme" type="button" class="w-full text-center py-2 text-xs font-mono border border-[#DCD9D0] bg-white text-[#525B55] flex items-center justify-center gap-2">
-            <span id="mobile-theme-icon">🌙</span>
+          <button id="mobile-btn-toggle-theme" type="button" aria-label="Toggle theme" class="w-full text-center py-2 text-xs font-mono border border-[#DCD9D0] bg-white text-[#525B55] hover:text-[#141E18] hover:bg-[#F7F5F0] flex items-center justify-center gap-2 rounded transition-colors">
+            <span id="mobile-theme-icon" class="inline-flex items-center">${ICON_MOON}</span>
             <span id="mobile-theme-label">Switch to Night Radar</span>
           </button>
-          <button id="mobile-btn-reset-demo" type="button" class="w-full text-center py-2 text-xs font-mono border border-[#DCD9D0] bg-white text-[#525B55]">
+          <button id="mobile-btn-reset-demo" type="button" data-action="reset-demo-data" class="w-full text-center py-2 text-xs font-mono border border-[#DCD9D0] bg-white text-[#525B55] hover:text-[#141E18] hover:bg-[#F7F5F0] rounded transition-colors">
             Reset Demo Data
           </button>
-          <a href="donate.html" class="w-full text-center py-2.5 text-xs font-semibold uppercase tracking-wider bg-[#C84B31] text-white rounded">
+          <a href="donate.html" class="w-full text-center py-2.5 text-xs font-semibold bg-[#C84B31] hover:bg-[#A83820] text-white rounded transition-colors shadow-sm block">
             Donate Food
           </a>
         </div>
@@ -296,12 +302,12 @@
 
     const icon = document.getElementById('theme-toggle-icon');
     const label = document.getElementById('theme-toggle-label');
-    if (icon) icon.textContent = isDark ? '☀️' : '🌙';
+    if (icon) icon.innerHTML = isDark ? ICON_SUN : ICON_MOON;
     if (label) label.textContent = isDark ? 'Day Paper' : 'Night Radar';
 
     const mobileIcon = document.getElementById('mobile-theme-icon');
     const mobileLabel = document.getElementById('mobile-theme-label');
-    if (mobileIcon) mobileIcon.textContent = isDark ? '☀️' : '🌙';
+    if (mobileIcon) mobileIcon.innerHTML = isDark ? ICON_SUN : ICON_MOON;
     if (mobileLabel) mobileLabel.textContent = isDark ? 'Switch to Day Paper' : 'Switch to Night Radar';
 
     window.dispatchEvent(new CustomEvent('bhoj:themechange', { detail: { theme } }));
@@ -345,10 +351,10 @@
             <div class="space-y-3 md:col-span-1">
               <div class="flex items-center gap-2.5">
                 <div class="w-7 h-7 bg-[#1B4332] text-white flex items-center justify-center font-mono text-xs font-bold rounded">BV</div>
-                <span class="font-display text-lg font-bold text-[#141E18]">BhojVayasta</span>
+                <span class="font-display text-lg font-bold text-[#141E18]">Bhoj<span class="text-[#C84B31]">Vayasta</span></span>
               </div>
               <p class="text-xs text-[#525B55] leading-relaxed">
-                Connecting wedding banquets, office cafeterias, and grocery stores with nearby child care homes and community shelters across Delhi/NCR in support of Zero Hunger.
+                Delhi/NCR & Punjab Corridor Civic Food Recovery Network operating under FSSAI Surplus Regulations 2019.
               </p>
             </div>
 
@@ -372,15 +378,14 @@
               </div>
             </div>
 
-            <!-- Col 4: Helpline Desk -->
+            <!-- Col 4: Civic Logistics & Regulatory Info -->
             <div class="space-y-2 text-xs">
-              <div class="font-mono uppercase font-bold text-[#525B55] tracking-wider mb-2">Need Help?</div>
-              <div class="p-3 bg-[#F7F5F0] border border-[#DCD9D0] rounded">
-                <div class="font-mono text-[10px] text-[#525B55] uppercase">Toll-Free Helpline:</div>
-                <div class="font-mono text-base font-bold text-[#141E18]">1800-BHOJ-RELIEF</div>
-              </div>
-              <div class="text-[11px] text-[#525B55]">
-                Central Hub: Connaught Place, New Delhi 110001
+              <div class="font-mono uppercase font-bold text-[#525B55] tracking-wider mb-2">Civic Logistics</div>
+              <p class="text-[#525B55] leading-relaxed">
+                Delhi/NCR & Punjab Corridor Civic Food Recovery Network operating under FSSAI Surplus Regulations 2019.
+              </p>
+              <div class="font-mono text-[11px] text-[#1B4332] font-semibold">
+                Open Demonstration Network
               </div>
             </div>
 
@@ -389,10 +394,10 @@
           <!-- Bottom Row -->
           <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#525B55]">
             <div>
-              &copy; 2026 BhojVayasta — Surplus Food Recovery & Relief Network.
+              &copy; 2026 BhojVayasta — Delhi/NCR & Punjab Corridor Civic Food Recovery Network operating under FSSAI Surplus Regulations 2019.
             </div>
             <div class="font-mono text-[11px] text-[#525B55]">
-              Active across Delhi, Noida, and Gurugram.
+              Active across Delhi/NCR & Punjab NH-44 Corridor.
             </div>
           </div>
 
@@ -420,6 +425,9 @@
       const actionEl = e.target && e.target.closest && e.target.closest('[data-action]');
       if (!actionEl) return;
       if (actionEl.getAttribute('data-action') === 'reset-demo-data') {
+        if (actionEl.id === 'btn-reset-demo' || actionEl.id === 'mobile-btn-reset-demo') {
+          return;
+        }
         const btn = document.getElementById('btn-reset-demo');
         if (btn) {
           btn.click();

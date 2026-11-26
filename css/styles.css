@@ -9,15 +9,16 @@
  * - Primary Ink:       Deep Forest Charcoal (#141E18)
  * - Muted Ink:         Slate Olive (#525B55)
  * - Structural Border: Hairline Concrete (#DCD9D0)
- * - Action Accent:     Terracotta Rust (#C84B31, hover #A83820)
+ * - Action Accent:     Terracotta Rust (#C84B31, hover #A83820, accessible text #B83A20)
  * - Verified Accent:   Botanical Forest (#1B4332, surface #E8F3EE)
- * - Warning/Urgent:    Warm Ochre (#B45309, surface #FEF3C7)
+ * - Warning/Urgent:    Warm Ochre (#B45309, surface #FEF3C7, accessible text #92400E)
  */
 
 /* ==========================================================================
-   1. Design Tokens & CSS Variables
+   1. Design Tokens & CSS Variables (4-Point Spacing Scale & Physics Tokens)
    ========================================================================== */
 :root {
+  /* Day Paper Palette Tokens */
   --color-paper-bg: #F7F5F0;
   --color-surface-white: #FFFFFF;
   --color-surface-well: #EFECE6;
@@ -26,16 +27,46 @@
   --color-border-hairline: #DCD9D0;
   --color-terracotta: #C84B31;
   --color-terracotta-hover: #A83820;
+  --color-terracotta-text: #B83A20;
   --color-botanical: #1B4332;
   --color-botanical-surface: #E8F3EE;
   --color-botanical-border: #A3C9B8;
   --color-ochre: #B45309;
   --color-ochre-surface: #FEF3C7;
   --color-ochre-border: #FDE68A;
+  --color-ochre-text: #92400E;
 
+  /* Typography Triad */
   --font-serif: 'Fraunces', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* 4-Point Spacing Scale (4px, 8px, 12px, 16px, 20px, 24px, 32px, 40px, 48px, 64px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Disciplined Structural Radii (4px - 6px, strictly 50%/9999px for dots/beacons) */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-dot: 9999px;
+
+  /* Physics Motion Tokens: Anticipation, Rubber-Banding, Settle */
+  --ease-anticipate: cubic-bezier(0.36, 0, 0.66, -0.56);
+  --ease-rubber-band: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 140ms;
+  --duration-normal: 220ms;
+  --duration-deliberate: 320ms;
 }
 
 /* Tactical Dark / Radar Control Room Tokens */
@@ -46,16 +77,18 @@ body.dark-mode {
   --color-surface-white: #141D17;
   --color-surface-well: #0E1611;
   --color-ink-primary: #F2F5F3;
-  --color-ink-muted: #8F9E96;
+  --color-ink-muted: #9DAEAA;
   --color-border-hairline: #26362C;
-  --color-terracotta: #E35E44;
-  --color-terracotta-hover: #F2725A;
+  --color-terracotta: #FF7A60;
+  --color-terracotta-hover: #FFA08D;
+  --color-terracotta-text: #FF7A60;
   --color-botanical: #34D399;
   --color-botanical-surface: #064E3B;
   --color-botanical-border: #059669;
-  --color-ochre: #F59E0B;
+  --color-ochre: #FBBF24;
   --color-ochre-surface: #451A03;
   --color-ochre-border: #B45309;
+  --color-ochre-text: #FBBF24;
 }
 
 /* ==========================================================================
@@ -102,7 +135,7 @@ body {
 
 ::-webkit-scrollbar-thumb {
   background: #C4C0B6;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -115,7 +148,214 @@ body {
 }
 
 /* ==========================================================================
-   3. Architectural Surfaces & Hairline Borders
+   3. Eradicate Purple Gradients, Gradient Text, and Glossy Blur Blobs
+   ========================================================================== */
+[class*="bg-gradient-"],
+[class*="from-purple"],
+[class*="to-purple"],
+[class*="via-purple"],
+[class*="text-purple"],
+[class*="border-purple"],
+.bg-gradient-to-r,
+.bg-gradient-to-l,
+.bg-gradient-to-t,
+.bg-gradient-to-b,
+.bg-gradient-to-tr,
+.bg-gradient-to-br,
+.bg-gradient-to-tl,
+.bg-gradient-to-bl {
+  background-image: none !important;
+}
+
+.text-transparent,
+[class*="text-transparent"] {
+  -webkit-text-fill-color: initial !important;
+  color: var(--color-ink-primary) !important;
+  background-clip: border-box !important;
+  -webkit-background-clip: border-box !important;
+}
+
+/* Remove glossy blur blobs and unnecessary backdrops */
+.backdrop-blur-sm,
+.backdrop-blur-md,
+.backdrop-blur-lg,
+.backdrop-blur-xl,
+.backdrop-blur-2xl,
+.backdrop-blur-3xl,
+.backdrop-blur,
+[class*="backdrop-blur"] {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Neutralize decorative blur filter blobs */
+[class*="blur-"] {
+  filter: none !important;
+}
+
+/* Modals Scrim: Solid high-contrast architectural backdrop */
+#dispatch-detail-modal,
+#success-modal,
+#shelter-assign-modal,
+#handover-pod-modal,
+#delivery-celebrate-modal,
+[role="dialog"] {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+#dispatch-detail-modal.flex,
+#success-modal.flex,
+#shelter-assign-modal.flex,
+#handover-pod-modal.flex,
+#delivery-celebrate-modal.flex {
+  background-color: rgba(20, 30, 24, 0.78) !important;
+}
+
+/* ==========================================================================
+   4. Disciplined Structural Radii (4px - 6px, Circular Dots & Beacons)
+   ========================================================================== */
+/* Buttons strictly maintain 4px structural radii */
+button,
+.btn-primary,
+.btn-secondary,
+input[type="button"],
+input[type="submit"],
+input[type="reset"] {
+  border-radius: var(--radius-sm, 4px) !important;
+}
+
+/* Cards & structural panels strictly maintain 4px-6px radii */
+.card-surface,
+.courier-card,
+.transit-ticket-card,
+.fleet-telemetry-card,
+.bhoj-input,
+.bhoj-checkbox-label {
+  border-radius: var(--radius-sm, 4px) !important;
+}
+
+.leaflet-popup-content-wrapper,
+[role="dialog"] > div {
+  border-radius: var(--radius-md, 6px) !important;
+}
+
+/* Clamps any improper usage of rounded-full on cards, badges, or buttons down to 4px */
+.rounded-full:not(.status-dot):not([class*="w-1"]):not([class*="w-2"]):not([class*="w-3"]):not([class*="w-4"]):not([class*="w-5"]):not([class*="w-6"]):not([class*="w-8"]):not([class*="w-10"]):not([class*="w-12"]):not([class*="beacon"]):not([class*="ring"]):not([class*="ping"]) {
+  border-radius: var(--radius-sm, 4px) !important;
+}
+
+/* Dedicated circular dots, beacons, and radar rings */
+.status-dot,
+.live-beacon-dot,
+.bhoj-courier-beacon,
+.bhoj-fleet-courier-beacon,
+.courier-radar-ring,
+.bhoj-fleet-radar-ring,
+.urgent-pulse-ring,
+.rounded-full[class*="w-1"],
+.rounded-full[class*="w-2"],
+.rounded-full[class*="w-3"],
+.rounded-full[class*="w-4"],
+.rounded-full[class*="w-5"],
+.rounded-full[class*="w-6"],
+.rounded-full[class*="w-8"],
+.rounded-full[class*="w-10"],
+.rounded-full[class*="w-12"] {
+  border-radius: var(--radius-dot, 9999px) !important;
+}
+
+/* ==========================================================================
+   5. Typography & Legibility: Readable Sentence-Case Labels (No 9px All-Caps)
+   ========================================================================== */
+/* Upgrade tiny 9px text to readable 12px (0.75rem) sentence-case text */
+.text-\[9px\],
+[class*="text-[9px]"] {
+  font-size: 0.75rem !important; /* 12px readable scale */
+  line-height: 1rem !important;
+  text-transform: none !important;
+  letter-spacing: 0.01em !important;
+}
+
+.text-\[9px\].uppercase,
+.text-\[9px\][class*="uppercase"],
+[class*="text-[9px]"][class*="uppercase"] {
+  text-transform: none !important;
+  letter-spacing: 0.01em !important;
+}
+
+.text-\[9px\].tracking-widest,
+.text-\[9px\].tracking-wider,
+[class*="text-[9px]"][class*="tracking-"] {
+  letter-spacing: 0.01em !important;
+}
+
+.step-tab-num {
+  font-size: 0.75rem !important;
+  text-transform: none !important;
+  letter-spacing: 0.01em !important;
+}
+
+/* Tame excessive tracking-widest to clean editorial 0.04em */
+.tracking-widest {
+  letter-spacing: 0.04em !important;
+}
+
+/* ==========================================================================
+   6. Calm Motion & Animation Discipline (Zero Bouncing & Simplified Pulses)
+   ========================================================================== */
+/* Stop chaotic bouncing */
+[class*="bounce"] {
+  animation: none !important;
+  transform: none !important;
+}
+
+/* Calm, focused pulse breathing for non-critical indicators */
+@keyframes calmPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.animate-pulse,
+[class*="animate-pulse"]:not(.pulse-critical-badge) {
+  animation: calmPulse 2.4s ease-in-out infinite !important;
+}
+
+/* Subtle, contained ping indicator without chaotic visual bloom */
+@keyframes calmPing {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  75%, 100% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+.animate-ping,
+[class*="animate-ping"] {
+  animation: calmPing 2s cubic-bezier(0, 0, 0.2, 1) infinite !important;
+}
+
+/* Accessibility: Respect Reduced Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   7. Architectural Surfaces & Hairline Borders
    ========================================================================== */
 .card-surface {
   background-color: var(--color-surface-white);
@@ -124,11 +364,14 @@ body {
 }
 
 .card-surface-hover {
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  transition: transform var(--duration-normal) var(--ease-rubber-band),
+              box-shadow var(--duration-normal) var(--ease-settle),
+              border-color var(--duration-fast) ease;
 }
 
 .card-surface-hover:hover {
   border-color: #B8B3A6;
+  transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(20, 30, 24, 0.06);
 }
 
@@ -139,18 +382,18 @@ body {
 }
 
 /* ==========================================================================
-   4. Status Pills (Warm Logistics System)
+   8. Status Pills (Warm Logistics System)
    ========================================================================== */
 .status-pill {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
   padding: 0.2rem 0.55rem;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   font-size: 0.7rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   font-family: var(--font-mono);
   white-space: nowrap;
 }
@@ -164,20 +407,20 @@ body {
 .status-pill.status-available .status-dot {
   width: 0.4rem;
   height: 0.4rem;
-  border-radius: 50%;
+  border-radius: var(--radius-dot);
   background-color: var(--color-botanical);
 }
 
 .status-pill.status-intransit {
   background-color: var(--color-ochre-surface);
-  color: var(--color-ochre);
+  color: var(--color-ochre-text);
   border: 1px solid var(--color-ochre-border);
 }
 
 .status-pill.status-intransit .status-dot {
   width: 0.4rem;
   height: 0.4rem;
-  border-radius: 50%;
+  border-radius: var(--radius-dot);
   background-color: var(--color-ochre);
 }
 
@@ -191,12 +434,12 @@ body {
 .status-pill.status-delivered .status-dot {
   width: 0.4rem;
   height: 0.4rem;
-  border-radius: 50%;
+  border-radius: var(--radius-dot);
   background-color: #38403B;
 }
 
 /* ==========================================================================
-   5. Key-Free OpenStreetMap & Leaflet Styling
+   9. Key-Free OpenStreetMap & Leaflet Styling
    ========================================================================== */
 .leaflet-tile-pane {
   filter: saturate(0.85) contrast(1.02) brightness(0.99);
@@ -212,7 +455,7 @@ body {
 .leaflet-popup-content-wrapper {
   background: #FFFFFF !important;
   color: var(--color-ink-primary) !important;
-  border-radius: 6px !important;
+  border-radius: var(--radius-md) !important;
   border: 1px solid var(--color-border-hairline) !important;
   box-shadow: 0 10px 25px -5px rgba(20, 30, 24, 0.15) !important;
   padding: 4px !important;
@@ -232,7 +475,7 @@ body {
 .leaflet-bar {
   border: 1px solid var(--color-border-hairline) !important;
   box-shadow: 0 2px 6px rgba(20, 30, 24, 0.08) !important;
-  border-radius: 4px !important;
+  border-radius: var(--radius-sm) !important;
   overflow: hidden;
 }
 
@@ -240,7 +483,7 @@ body {
   background-color: #FFFFFF !important;
   color: var(--color-ink-primary) !important;
   border-bottom: 1px solid var(--color-border-hairline) !important;
-  transition: background 0.15s ease;
+  transition: background var(--duration-fast) ease;
 }
 
 .leaflet-bar a:hover {
@@ -249,7 +492,7 @@ body {
 }
 
 /* ==========================================================================
-   6. Precision SVG Map Pins & Anchors (Zero Drift at Any Zoom)
+   10. Precision SVG Map Pins & Anchors (Physics Tokens Integrated)
    ========================================================================== */
 .bhoj-svg-pin-wrapper {
   position: relative;
@@ -260,12 +503,17 @@ body {
   justify-content: center;
   cursor: pointer;
   filter: drop-shadow(0 2px 4px rgba(20, 30, 24, 0.28));
-  transition: transform 0.15s ease;
+  transition: transform var(--duration-fast) var(--ease-rubber-band);
 }
 
 .bhoj-svg-pin-wrapper:hover {
-  transform: translateY(-2px) scale(1.12);
+  transform: translateY(-3px) scale(1.12);
   z-index: 1000 !important;
+}
+
+.bhoj-svg-pin-wrapper:active {
+  transform: translateY(-1px) scale(1.04);
+  transition-timing-function: var(--ease-anticipate);
 }
 
 .bhoj-svg-pin-wrapper.active-route-pin {
@@ -283,7 +531,7 @@ body {
   background: #141E18;
   color: #FFFFFF;
   border: 1px solid #FFFFFF;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   padding: 2px 6px;
   font-family: var(--font-mono);
   font-size: 10px;
@@ -299,7 +547,7 @@ body {
   position: relative;
   width: 32px;
   height: 32px;
-  border-radius: 50%;
+  border-radius: var(--radius-dot);
   background: #1D4ED8;
   border: 2.5px solid #FFFFFF;
   box-shadow: 0 3px 8px rgba(29, 78, 216, 0.4);
@@ -321,7 +569,7 @@ body {
   transform: translate(-50%, -50%);
   width: 32px;
   height: 32px;
-  border-radius: 50%;
+  border-radius: var(--radius-dot);
   border: 2px solid #1D4ED8;
   background-color: rgba(29, 78, 216, 0.2);
   animation: courierRadar 2s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
@@ -350,7 +598,7 @@ body {
   transform: translate(-50%, -50%);
   width: 28px;
   height: 28px;
-  border-radius: 50%;
+  border-radius: var(--radius-dot);
   border: 2px solid #DC2626;
   background-color: rgba(220, 38, 38, 0.2);
   animation: urgentPulse 1.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
@@ -372,15 +620,15 @@ body {
 }
 
 /* ==========================================================================
-   7. Form Controls & Checklist Gates
+   11. Form Controls & Action Physics (Anticipation & Rubber-Banding)
    ========================================================================== */
 .bhoj-input {
   background-color: #FFFFFF;
   border: 1px solid var(--color-border-hairline);
   color: var(--color-ink-primary);
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   padding: 0.65rem 0.85rem;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color var(--duration-fast) ease, box-shadow var(--duration-fast) ease;
   width: 100%;
 }
 
@@ -405,11 +653,11 @@ body {
   align-items: flex-start;
   gap: 0.75rem;
   padding: 0.875rem 1rem;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   background-color: #FFFFFF;
   border: 1px solid var(--color-border-hairline);
   cursor: pointer;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  transition: border-color var(--duration-fast) ease, background-color var(--duration-fast) ease;
 }
 
 .bhoj-checkbox-label:hover {
@@ -417,13 +665,15 @@ body {
   border-color: #C4C0B6;
 }
 
-/* Button & Action Styling */
+/* Button & Action Styling with Rubber-Band and Anticipation */
 .btn-primary {
   background-color: var(--color-terracotta);
   color: #FFFFFF;
   font-weight: 600;
-  border-radius: 4px;
-  transition: background-color 0.15s ease, transform 0.1s ease;
+  border-radius: var(--radius-sm) !important;
+  transition: background-color var(--duration-fast) ease,
+              transform var(--duration-fast) var(--ease-rubber-band),
+              box-shadow var(--duration-fast) var(--ease-settle);
 }
 
 .btn-primary:hover {
@@ -431,15 +681,18 @@ body {
 }
 
 .btn-primary:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
+  transition-timing-function: var(--ease-anticipate);
 }
 
 .btn-secondary {
   background-color: #FFFFFF;
   color: var(--color-ink-primary);
   border: 1px solid var(--color-border-hairline);
-  border-radius: 4px;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  border-radius: var(--radius-sm) !important;
+  transition: background-color var(--duration-fast) ease,
+              border-color var(--duration-fast) ease,
+              transform var(--duration-fast) var(--ease-rubber-band);
 }
 
 .btn-secondary:hover {
@@ -447,8 +700,13 @@ body {
   border-color: #B8B3A6;
 }
 
+.btn-secondary:active {
+  transform: scale(0.97);
+  transition-timing-function: var(--ease-anticipate);
+}
+
 /* ==========================================================================
-   8. Interactive Step Tab Wizard
+   12. Interactive Step Tab Wizard
    ========================================================================== */
 .step-tab-btn {
   position: relative;
@@ -456,7 +714,7 @@ body {
   border-bottom: 2px solid transparent;
   color: var(--color-ink-muted);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: all var(--duration-fast) ease;
 }
 
 .step-tab-btn:hover:not(.active) {
@@ -488,13 +746,13 @@ body {
 /* Tier 2 Secondary Settings & Simulation Drawer */
 #toolbar-secondary-drawer:not(.hidden) {
   display: flex;
-  animation: slideDownFade 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: slideDownFade var(--duration-normal) var(--ease-settle);
 }
 
 @keyframes slideDownFade {
   from {
     opacity: 0;
-    transform: translateY(-4px);
+    transform: translateY(-6px);
   }
   to {
     opacity: 1;
@@ -508,9 +766,8 @@ body {
 }
 
 /* ==========================================================================
-   8. WCAG 2.1 AA Accessibility & Contrast Enhancements
+   13. WCAG 2.1 AA Accessibility & Contrast Enhancements
    ========================================================================== */
-
 /* High-Visibility Focus Indicators (WCAG 2.4.7 Focus Visible) */
 :focus-visible {
   outline: 2px solid var(--color-botanical) !important;
@@ -533,7 +790,7 @@ body {
 }
 
 .error-msg {
-  color: var(--color-terracotta);
+  color: var(--color-terracotta-text);
   font-size: 0.75rem;
   font-weight: 600;
   margin-top: 0.35rem;
@@ -563,7 +820,36 @@ body {
 }
 
 /* ==========================================================================
-   10. Live Transit Simulator & Moving Courier Marker (R4)
+   14. High-Contrast Accessible Text Overrides (Day Paper Mode >= 4.5:1)
+   ========================================================================== */
+.text-\[\#C84B31\],
+.text-terracotta {
+  color: var(--color-terracotta-text) !important; /* #B83A20: 4.86:1 - 5.73:1 */
+}
+
+.text-\[\#B45309\],
+.text-ochre {
+  color: var(--color-ochre-text) !important; /* #92400E: 6.01:1 - 7.09:1 */
+}
+
+.text-\[\#0284C7\] {
+  color: #0369A1 !important; /* 5.03:1 - 5.93:1 */
+}
+
+.text-\[\#10B981\] {
+  color: #047857 !important; /* 4.65:1 - 5.48:1 */
+}
+
+.text-\[\#2563EB\] {
+  color: #1D4ED8 !important; /* 5.68:1 - 6.70:1 */
+}
+
+.text-\[\#DC2626\] {
+  color: #B91C1C !important; /* 5.49:1 - 6.47:1 */
+}
+
+/* ==========================================================================
+   15. Live Transit Simulator & Moving Courier Marker
    ========================================================================== */
 .courier-sim-marker {
   transition: transform 0.08s linear;
@@ -571,7 +857,7 @@ body {
 }
 
 #sim-hud {
-  animation: fadeInHud 0.2s ease-out;
+  animation: fadeInHud var(--duration-normal) var(--ease-settle);
 }
 
 @keyframes fadeInHud {
@@ -580,24 +866,29 @@ body {
 }
 
 /* ==========================================================================
-   10B. Multi-Courier Fleet Simulation & Dynamic Isochrones (R1 & R2)
+   16. Multi-Courier Fleet Simulation & Dynamic Isochrones
    ========================================================================== */
 .bhoj-fleet-courier-beacon {
   position: relative;
   width: 32px;
   height: 32px;
-  border-radius: 50%;
+  border-radius: var(--radius-dot);
   display: flex;
   align-items: center;
   justify-content: center;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
   cursor: pointer;
-  transition: transform 0.1s ease-out;
+  transition: transform var(--duration-fast) var(--ease-rubber-band);
 }
 
 .bhoj-fleet-courier-beacon:hover {
   transform: scale(1.12);
   z-index: 1050 !important;
+}
+
+.bhoj-fleet-courier-beacon:active {
+  transform: scale(0.96);
+  transition-timing-function: var(--ease-anticipate);
 }
 
 .bhoj-fleet-radar-ring {
@@ -608,7 +899,7 @@ body {
   height: 32px;
   margin-top: -16px;
   margin-left: -16px;
-  border-radius: 50%;
+  border-radius: var(--radius-dot);
   pointer-events: none;
   animation: fleetRadarPulse 2s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
 }
@@ -640,14 +931,20 @@ body {
 }
 
 .fleet-telemetry-card {
-  transition: all 0.15s ease-in-out;
+  border-radius: var(--radius-sm);
+  transition: all var(--duration-normal) var(--ease-rubber-band);
   cursor: pointer;
 }
 
 .fleet-telemetry-card:hover {
   border-color: var(--color-botanical);
-  transform: translateY(-1px);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.fleet-telemetry-card:active {
+  transform: translateY(0) scale(0.99);
+  transition-timing-function: var(--ease-anticipate);
 }
 
 .fleet-telemetry-card:focus-visible {
@@ -656,12 +953,12 @@ body {
 }
 
 /* ==========================================================================
-   11. Digital FSSAI QR Dispatch Pass (R5) & Physical Manifest Ticket Styling
+   17. Digital FSSAI QR Dispatch Pass & Physical Manifest Ticket Styling
    ========================================================================== */
 #modal-pass-qr-svg svg {
   max-width: 100%;
   height: auto;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
 }
 
 /* Authentic Perforated Thermal Transit Ticket */
@@ -669,8 +966,16 @@ body {
   position: relative;
   background: #FFFFFF;
   border: 1px solid var(--color-border-hairline);
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   overflow: visible;
+  box-shadow: 0 4px 16px -2px rgba(20, 30, 24, 0.06);
+  transition: transform var(--duration-normal) var(--ease-rubber-band),
+              box-shadow var(--duration-normal) var(--ease-settle);
+}
+
+.transit-ticket-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px -4px rgba(20, 30, 24, 0.1);
 }
 
 .ticket-perforation {
@@ -687,7 +992,7 @@ body {
   top: -8px;
   width: 16px;
   height: 16px;
-  border-radius: 50%;
+  border-radius: var(--radius-dot);
   background: var(--color-paper-bg);
   border: 1px solid var(--color-border-hairline);
   box-shadow: inset 0 1px 2px rgba(20, 30, 24, 0.08);
@@ -710,46 +1015,32 @@ body {
   display: grid;
 }
 
-/* Sleek Docked Map Telemetry Ribbon */
+/* Solid Docked Map Telemetry Ribbon (No Glossy Blurs) */
 .map-docked-ribbon {
   position: absolute;
   bottom: 0;
   left: 0;
   right: 0;
   z-index: 400;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.98);
   border-top: 1px solid var(--color-border-hairline);
   box-shadow: 0 -2px 10px rgba(20, 30, 24, 0.05);
 }
 
-/* Minimalist Map HUD Control Pill */
+/* Minimalist Map HUD Control Pill (No Glossy Blurs) */
 .map-hud-pill {
   position: absolute;
   top: 12px;
   right: 12px;
   z-index: 400;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.98);
   border: 1px solid var(--color-border-hairline);
   box-shadow: 0 2px 8px rgba(20, 30, 24, 0.06);
 }
 
 /* ==========================================================================
-   12. Tactile Manifest Pass: Stamps, Barcodes & Thermal Depth
+   18. Tactile Manifest Pass: Stamps & Barcodes
    ========================================================================== */
-.transit-ticket-card {
-  box-shadow: 0 4px 16px -2px rgba(20, 30, 24, 0.06);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.transit-ticket-card:hover {
-  box-shadow: 0 8px 24px -4px rgba(20, 30, 24, 0.1);
-}
-
-/* Authentic Stamp Watermark */
 .ticket-stamp {
   position: absolute;
   right: 1.25rem;
@@ -763,19 +1054,18 @@ body {
   text-transform: uppercase;
   letter-spacing: 0.14em;
   transform: rotate(-10deg);
-  border-radius: 2px;
+  border-radius: var(--radius-xs);
   pointer-events: none;
   user-select: none;
 }
 
-/* Realistic Thermal Barcode */
 .ticket-barcode-wrap {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0.5rem 0.75rem;
   background: var(--color-surface-well);
-  border-radius: 3px;
+  border-radius: var(--radius-xs);
   border: 1px dashed var(--color-border-hairline);
 }
 
@@ -794,7 +1084,7 @@ body {
 }
 
 /* ==========================================================================
-   13. Animated Map Polyline Flow & Micro-Animations
+   19. Map Polyline Flow & Card Transitions
    ========================================================================== */
 @keyframes dashFlow {
   to {
@@ -814,18 +1104,22 @@ body {
     opacity: 1;
   }
   50% {
-    transform: scale(1.35);
+    transform: scale(1.3);
     opacity: 0.65;
   }
 }
 
 .live-beacon-dot {
-  animation: liveBeaconPing 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  animation: liveBeaconPing 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
-/* Courier Card Micro-elevation */
+/* Courier Card Micro-elevation with Rubber-Banding */
 .courier-card {
-  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.18s ease, background-color 0.15s ease, border-color 0.15s ease;
+  border-radius: var(--radius-sm) !important;
+  transition: transform var(--duration-normal) var(--ease-rubber-band),
+              box-shadow var(--duration-normal) var(--ease-settle),
+              background-color var(--duration-fast) ease,
+              border-color var(--duration-fast) ease;
 }
 
 .courier-card:hover {
@@ -833,9 +1127,14 @@ body {
   box-shadow: 0 4px 14px rgba(20, 30, 24, 0.08);
 }
 
-/* Smooth Countup & Tab Transition */
+.courier-card:active {
+  transform: translateY(0) scale(0.99);
+  transition-timing-function: var(--ease-anticipate);
+}
+
+/* Smooth Tab Transition */
 .tab-content-active {
-  animation: tabFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: tabFadeIn var(--duration-normal) var(--ease-settle);
 }
 
 @keyframes tabFadeIn {
@@ -850,7 +1149,7 @@ body {
 }
 
 /* ==========================================================================
-   14. Full-Spectrum Dark / Tactical Control Center Overrides
+   20. Full-Spectrum Dark / Tactical Control Center Overrides
    ========================================================================== */
 html[data-theme="dark"],
 body.dark-mode {
@@ -878,16 +1177,77 @@ body.dark-mode {
   background-color: var(--color-surface-well) !important;
 }
 
+/* Dark Mode Badge Surfaces */
+[data-theme="dark"] .bg-\[\#E8F3EE\],
+[data-theme="dark"] .status-available {
+  background-color: var(--color-botanical-surface) !important;
+  border-color: var(--color-botanical-border) !important;
+}
+
+[data-theme="dark"] .bg-\[\#FEF3C7\],
+[data-theme="dark"] .status-intransit {
+  background-color: var(--color-ochre-surface) !important;
+  border-color: var(--color-ochre-border) !important;
+}
+
+[data-theme="dark"] .bg-\[\#FEF2F2\] {
+  background-color: #450A0A !important;
+  border-color: #991B1B !important;
+}
+
+[data-theme="dark"] .bg-\[\#F0F9FF\] {
+  background-color: #082F49 !important;
+  border-color: #0369A1 !important;
+}
+
+/* Dark Mode High-Contrast Text (>= 4.5:1 against dark backgrounds) */
 [data-theme="dark"] .text-\[\#141E18\],
 [data-theme="dark"] h1,
 [data-theme="dark"] h2,
 [data-theme="dark"] h3,
 [data-theme="dark"] h4 {
-  color: var(--color-ink-primary) !important;
+  color: var(--color-ink-primary) !important; /* #F2F5F3: 15.71:1 */
 }
 
 [data-theme="dark"] .text-\[\#525B55\] {
-  color: var(--color-ink-muted) !important;
+  color: var(--color-ink-muted) !important; /* #9DAEAA: 7.45:1 */
+}
+
+[data-theme="dark"] .text-\[\#C84B31\],
+[data-theme="dark"] .text-terracotta {
+  color: var(--color-terracotta) !important; /* #FF7A60: 6.74:1 */
+}
+
+[data-theme="dark"] .text-\[\#B45309\],
+[data-theme="dark"] .text-ochre {
+  color: var(--color-ochre) !important; /* #FBBF24: 10.33:1 */
+}
+
+[data-theme="dark"] .text-\[\#1B4332\],
+[data-theme="dark"] .text-botanical {
+  color: var(--color-botanical) !important; /* #34D399: 8.97:1 */
+}
+
+[data-theme="dark"] .text-\[\#1D4ED8\],
+[data-theme="dark"] .text-\[\#1d4ed8\],
+[data-theme="dark"] .text-\[\#2563EB\] {
+  color: #60A5FA !important; /* 6.78:1 */
+}
+
+[data-theme="dark"] .text-\[\#0284C7\] {
+  color: #38BDF8 !important; /* 8.05:1 */
+}
+
+[data-theme="dark"] .text-\[\#475569\] {
+  color: #94A3B8 !important; /* 6.73:1 */
+}
+
+[data-theme="dark"] .text-\[\#DC2626\] {
+  color: #F87171 !important; /* 6.23:1 */
+}
+
+[data-theme="dark"] .text-\[\#10B981\] {
+  color: #34D399 !important; /* 8.97:1 */
 }
 
 [data-theme="dark"] .border-\[\#DCD9D0\],
@@ -908,7 +1268,7 @@ body.dark-mode {
 }
 
 [data-theme="dark"] .bhoj-input::placeholder {
-  color: #7D8C83 !important;
+  color: #9DAEAA !important; /* Contrast ratio > 7.45:1 */
 }
 
 [data-theme="dark"] .bhoj-checkbox-label {
@@ -933,7 +1293,9 @@ body.dark-mode {
 [data-theme="dark"] #navbar-root,
 [data-theme="dark"] .map-docked-ribbon,
 [data-theme="dark"] .map-hud-pill {
-  background: rgba(20, 29, 23, 0.94) !important;
+  background: rgba(20, 29, 23, 0.98) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   border-color: var(--color-border-hairline) !important;
 }
 
@@ -971,7 +1333,7 @@ body.dark-mode {
 
 [data-theme="dark"] .leaflet-bar a:hover {
   background-color: #1F2D25 !important;
-  color: #E35E44 !important;
+  color: #FF7A60 !important;
 }
 
 [data-theme="dark"] .ticket-stamp {
@@ -1019,5 +1381,3 @@ body.dark-mode {
 [data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
   background: #4A6354;
 }
-
-

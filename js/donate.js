@@ -104,6 +104,19 @@
   // ==========================================
   // 1. Calculations: Weight & Safe Window
   // ==========================================
+  function pulsePreviewElement(el) {
+    if (!el || typeof gsap === 'undefined') return;
+    try {
+      gsap.killTweensOf(el);
+      gsap.fromTo(el, 
+        { scale: 1.05, opacity: 0.8 }, 
+        { scale: 1, opacity: 1, duration: 0.16, ease: 'power1.out', clearProps: 'transform,opacity' }
+      );
+    } catch (e) {
+      // Graceful fallback
+    }
+  }
+
   function updateCalculations() {
     const servingsInput = document.getElementById('servings-input');
     const servings = Math.max(1, parseInt(servingsInput ? servingsInput.value : 120, 10) || 120);
@@ -120,8 +133,13 @@
 
     if (calcWeightEl) calcWeightEl.textContent = weightDisplay;
     if (calcPeopleEl) calcPeopleEl.textContent = `${servings} People`;
-    if (previewServingsEl) previewServingsEl.textContent = `${servings} serv`;
-    if (previewWeightEl) previewWeightEl.textContent = `${weightKg} kg`;
+    if (previewServingsEl) {
+      previewServingsEl.textContent = `${servings} serv`;
+      pulsePreviewElement(previewServingsEl);
+    }
+    if (previewWeightEl) {
+      previewWeightEl.textContent = `${weightKg} kg`;
+    }
 
     const shelfLifeInput = document.getElementById('shelf-life');
     const shelfLifeHours = parseInt(shelfLifeInput ? shelfLifeInput.value : 4, 10) || 4;
@@ -501,18 +519,63 @@
       }
     }
 
+    const previousStep = currentStep;
     currentStep = targetStep;
 
-    const panels = document.querySelectorAll('.step-panel');
-    panels.forEach((p, idx) => {
-      if (idx + 1 === currentStep) {
-        p.classList.remove('hidden');
-        p.classList.add('tab-content-active');
-      } else {
-        p.classList.add('hidden');
-        p.classList.remove('tab-content-active');
+    const incomingPanel = document.getElementById(`step-panel-${currentStep}`);
+    const outgoingPanel = document.getElementById(`step-panel-${previousStep}`);
+
+    // GSAP 3.12 Directional Slide-Fade Wizard Transition
+    if (typeof gsap !== 'undefined' && incomingPanel && outgoingPanel && previousStep !== currentStep) {
+      const isForward = currentStep > previousStep;
+
+      // Animate outgoing panel out slightly (slide-fade)
+      gsap.to(outgoingPanel, {
+        opacity: 0,
+        x: isForward ? -20 : 20,
+        duration: 0.18,
+        ease: 'power2.in',
+        onComplete: () => {
+          outgoingPanel.classList.add('hidden');
+          outgoingPanel.classList.remove('tab-content-active');
+          gsap.set(outgoingPanel, { clearProps: 'all' });
+
+          // Reveal and animate incoming panel in (slide-fade)
+          incomingPanel.classList.remove('hidden');
+          incomingPanel.classList.add('tab-content-active');
+          gsap.fromTo(incomingPanel,
+            { opacity: 0, x: isForward ? 24 : -24 },
+            {
+              opacity: 1,
+              x: 0,
+              duration: 0.28,
+              ease: 'power2.out',
+              clearProps: 'all',
+              onComplete: () => {
+                if (currentStep === 3 && donorMap) {
+                  donorMap.invalidateSize();
+                }
+              }
+            }
+          );
+        }
+      });
+    } else {
+      // Synchronous fallback
+      const panels = document.querySelectorAll('.step-panel');
+      panels.forEach((p, idx) => {
+        if (idx + 1 === currentStep) {
+          p.classList.remove('hidden');
+          p.classList.add('tab-content-active');
+        } else {
+          p.classList.add('hidden');
+          p.classList.remove('tab-content-active');
+        }
+      });
+      if (currentStep === 3 && donorMap) {
+        setTimeout(() => donorMap.invalidateSize(), 100);
       }
-    });
+    }
 
     const tabButtons = document.querySelectorAll('.step-tab-btn');
     tabButtons.forEach((tab) => {
@@ -522,31 +585,31 @@
       const borderR = step !== 4 ? 'border-r border-[#DCD9D0]' : '';
 
       if (step === currentStep) {
-        tab.className = `step-tab-btn active p-2.5 sm:p-3.5 text-left ${borderR} border-b-2 border-b-[#C84B31] bg-white transition-all flex items-start gap-2`;
+        tab.className = `step-tab-btn active p-3 sm:p-4 text-left ${borderR} border-b-2 border-b-[#C84B31] bg-white transition-all flex items-start gap-2.5`;
         tab.setAttribute('aria-selected', 'true');
         if (badge) {
-          badge.className = 'step-tab-badge w-5 h-5 rounded bg-[#C84B31] text-white flex items-center justify-center font-bold text-[10px] shrink-0 transition-colors';
-          badge.textContent = step;
+          badge.className = 'step-tab-badge w-5 h-5 rounded-none bg-[#C84B31] text-white flex items-center justify-center font-bold text-[10px] shrink-0 font-mono transition-colors';
+          badge.textContent = `0${step}`;
         }
         if (numLabel) {
           numLabel.className = 'text-[9px] uppercase font-bold text-[#C84B31] tracking-wider step-tab-num';
         }
       } else if (step < currentStep) {
-        tab.className = `step-tab-btn completed p-2.5 sm:p-3.5 text-left ${borderR} border-b-2 border-b-transparent bg-[#FAF9F6] transition-all flex items-start gap-2`;
+        tab.className = `step-tab-btn completed p-3 sm:p-4 text-left ${borderR} border-b-2 border-b-transparent bg-[#FAF9F6] transition-all flex items-start gap-2.5`;
         tab.setAttribute('aria-selected', 'false');
         if (badge) {
-          badge.className = 'step-tab-badge w-5 h-5 rounded bg-[#E8F3EE] text-[#1B4332] border border-[#A3C9B8] flex items-center justify-center font-bold text-[10px] shrink-0 transition-colors';
+          badge.className = 'step-tab-badge w-5 h-5 rounded-none bg-[#E8F3EE] text-[#1B4332] border border-[#A3C9B8] flex items-center justify-center font-bold text-[10px] shrink-0 font-mono transition-colors';
           badge.innerHTML = `<svg class="w-3 h-3 text-[#1B4332]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>`;
         }
         if (numLabel) {
           numLabel.className = 'text-[9px] uppercase font-bold text-[#1B4332] tracking-wider step-tab-num';
         }
       } else {
-        tab.className = `step-tab-btn p-2.5 sm:p-3.5 text-left ${borderR} border-b-2 border-b-transparent bg-[#FAF9F6] hover:bg-white/60 transition-all flex items-start gap-2`;
+        tab.className = `step-tab-btn p-3 sm:p-4 text-left ${borderR} border-b-2 border-b-transparent bg-[#FAF9F6] hover:bg-white/60 transition-all flex items-start gap-2.5`;
         tab.setAttribute('aria-selected', 'false');
         if (badge) {
-          badge.className = 'step-tab-badge w-5 h-5 rounded bg-[#EFECE6] text-[#525B55] flex items-center justify-center font-bold text-[10px] shrink-0 transition-colors';
-          badge.textContent = step;
+          badge.className = 'step-tab-badge w-5 h-5 rounded-none bg-[#EFECE6] text-[#525B55] flex items-center justify-center font-bold text-[10px] shrink-0 font-mono transition-colors';
+          badge.textContent = `0${step}`;
         }
         if (numLabel) {
           numLabel.className = 'text-[9px] uppercase font-bold text-[#525B55] tracking-wider step-tab-num';
@@ -593,11 +656,31 @@
     const foodDescInput = document.getElementById('food-items-desc');
     const dietSelect = document.getElementById('diet-type');
     const addressInput = document.getElementById('donor-address');
+    const tempInput = document.getElementById('temperature-input');
 
     const previewDonor = document.getElementById('preview-donor');
     const previewDesc = document.getElementById('preview-description');
     const previewDiet = document.getElementById('preview-badge-diet');
     const previewType = document.getElementById('preview-badge-type');
+    const previewTemp = document.getElementById('preview-temp');
+    const previewTempTag = document.getElementById('preview-temp-tag');
+
+    // Real-time reactive temperature updates (< 100ms response)
+    function updatePreviewTemperature() {
+      const val = (tempInput ? tempInput.value : '').trim() || '68°C';
+      if (previewTemp) {
+        previewTemp.textContent = val;
+        pulsePreviewElement(previewTemp);
+      }
+      if (previewTempTag) {
+        previewTempTag.textContent = val;
+      }
+    }
+
+    if (tempInput) {
+      tempInput.addEventListener('input', updatePreviewTemperature);
+      updatePreviewTemperature();
+    }
 
     if (donorNameInput && previewDonor) {
       donorNameInput.addEventListener('input', function () {
@@ -612,9 +695,11 @@
       });
     }
 
+    // Real-time reactive food items description (< 100ms response)
     if (foodDescInput && previewDesc) {
       foodDescInput.addEventListener('input', function () {
-        previewDesc.textContent = this.value.trim() || 'Dal Makhani, Shahi Paneer, Jeera Rice, Tandoori Rotis in foil urns.';
+        previewDesc.textContent = this.value.trim() || 'Paneer curry, dal makhani, steamed rice, rotis in foil trays.';
+        pulsePreviewElement(previewDesc);
       });
     }
 
@@ -650,7 +735,6 @@
         }
 
         // Context-aware defaults for temperature, packaging, and safe window
-        const tempInput = document.getElementById('temperature-input');
         const packSelect = document.getElementById('packaging-type');
         const shelfInput = document.getElementById('shelf-life');
 
@@ -664,6 +748,7 @@
           if (shelfInput) shelfInput.value = 4;
         }
         updateCalculations();
+        updatePreviewTemperature();
       });
     });
   }

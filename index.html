@@ -55,6 +55,9 @@
     }
   </script>
 
+  <!-- GSAP 3.12 CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+
   <!-- Chart.js CDN -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
@@ -77,63 +80,47 @@
     <section class="border-b border-[#DCD9D0] bg-[#F7F5F0] pt-10 pb-16 sm:pt-14 sm:pb-20">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <!-- Live Ticker -->
-        <div class="flex justify-start mb-6">
-          <div id="live-hero-ticker" class="inline-flex items-center gap-2 px-3 py-1 bg-white border border-[#DCD9D0] rounded text-xs text-[#525B55]">
-            <span class="flex h-2 w-2 relative">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#1B4332] opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-2 w-2 bg-[#1B4332]"></span>
-            </span>
-            <span id="hero-ticker-text" class="font-mono text-xs text-[#141E18]">
-              Checking live food pickups in Delhi/NCR...
-            </span>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start text-left">
           
-          <!-- Left Column: Headline & Editorial Intro -->
-          <div class="lg:col-span-7 space-y-5">
-            <div class="font-mono text-xs uppercase tracking-wider text-[#C84B31] font-bold">
-              Delhi/NCR & Punjab Corridor (Jalandhar / Phagwara / LPU)
+          <!-- Left Column: Headline & Editorial Intro (Strictly Left-Aligned) -->
+          <div class="lg:col-span-7 space-y-6 text-left">
+            <div class="font-mono text-xs text-[#C84B31] font-semibold">
+              Delhi/NCR &amp; Punjab corridor pilot (NH-44)
             </div>
 
-            <h1 class="text-4xl sm:text-6xl font-bold font-display tracking-tight text-[#141E18] leading-[1.1]">
+            <h1 class="text-4xl sm:text-6xl font-bold font-display tracking-tight text-[#141E18] leading-[1.1] text-left">
               Save Extra Food.<br>
               Feed People in Need.
             </h1>
 
-            <p class="text-base sm:text-lg text-[#525B55] max-w-2xl leading-relaxed">
+            <p class="text-base sm:text-lg text-[#525B55] max-w-2xl leading-relaxed text-left">
               Commercial kitchens, wedding banquets, and highway dhabas log surplus batches into our civic cold/hot chain grid. Nearby volunteer couriers intercept and deliver meals to partner shelters in <strong>under 2 hours</strong>.
             </p>
 
-            <!-- Action Buttons -->
-            <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-              <a href="donate.html" class="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold uppercase tracking-wider bg-[#C84B31] hover:bg-[#A83820] text-white transition-colors rounded shadow-sm">
+            <!-- Action Buttons: One primary, one secondary outline -->
+            <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-start gap-3">
+              <a href="donate.html" class="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold bg-[#C84B31] hover:bg-[#A83820] text-white transition-colors rounded shadow-sm">
                 <span>Donate Extra Food</span>
               </a>
 
               <a href="volunteer.html" class="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-[#141E18] bg-white hover:bg-[#EFECE6] border border-[#DCD9D0] transition-colors rounded">
-                <span>Deliver as Volunteer</span>
-                <span id="hero-badge-count" class="font-mono text-xs px-2 py-0.5 rounded bg-[#FEF3C7] text-[#B45309] border border-[#FDE68A]">
-                  ...
-                </span>
+                <span>View Volunteer Map</span>
               </a>
             </div>
 
-            <!-- 3 Plain Facts -->
-            <div class="pt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-[#525B55] border-t border-[#DCD9D0]">
-              <div class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#1B4332] shrink-0"></span>
-                <span>Avg. Delivery: <strong class="text-[#141E18]">48 Mins</strong></span>
+            <!-- 3 Plain Facts: Factual corridor pilot info -->
+            <div class="pt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-[#525B55] border-t border-[#DCD9D0] text-left">
+              <div class="flex items-start gap-2 text-left">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#1B4332] shrink-0 mt-1"></span>
+                <span>Corridor: <strong class="text-[#141E18]">Delhi/NCR &amp; Punjab NH-44 pilot</strong></span>
               </div>
-              <div class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#1B4332] shrink-0"></span>
-                <span>Safety Checked: <strong class="text-[#141E18]">Hot (&gt;60°C) & Fresh</strong></span>
+              <div class="flex items-start gap-2 text-left">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#1B4332] shrink-0 mt-1"></span>
+                <span>Safety standard: <strong class="text-[#141E18]">FSSAI 2019 (&ge;60°C hot, &le;5°C cold)</strong></span>
               </div>
-              <div class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#1B4332] shrink-0"></span>
-                <span>Partner Shelters: <strong class="text-[#141E18]">7 Relief Hubs</strong></span>
+              <div class="flex items-start gap-2 text-left">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#1B4332] shrink-0 mt-1"></span>
+                <span>Verified network: <strong class="text-[#141E18]">7 partner shelter hubs</strong></span>
               </div>
             </div>
           </div>
@@ -149,10 +136,10 @@
                     <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10B981] opacity-75"></span>
                     <span class="relative inline-flex rounded-full h-2 w-2 bg-[#10B981]"></span>
                   </span>
-                  <span class="font-bold text-[#141E18] tracking-wider uppercase">Active Dispatch Manifest</span>
+                  <span class="font-bold text-[#141E18]">Active dispatch manifest</span>
                 </div>
-                <span class="px-2 py-0.5 text-[10px] font-bold bg-[#E8F3EE] text-[#1B4332] border border-[#A3C9B8]">
-                  GREEN CHANNEL #BV-8492
+                <span class="px-2 py-0.5 text-xs font-semibold bg-[#E8F3EE] text-[#1B4332] border border-[#A3C9B8]">
+                  Green channel #BV-8492
                 </span>
               </div>
 
@@ -161,7 +148,7 @@
                 <div class="flex items-start gap-3">
                   <div class="w-6 h-6 rounded bg-[#EFECE6] border border-[#DCD9D0] flex items-center justify-center font-mono text-[10px] font-bold text-[#141E18] shrink-0 mt-0.5">A</div>
                   <div>
-                    <div class="text-[10px] uppercase font-mono tracking-wider text-[#525B55]">Kitchen Origin (KM 52 Milestone)</div>
+                    <div class="text-xs font-mono text-[#525B55]">Kitchen origin (KM 52 milestone)</div>
                     <div class="font-bold text-sm text-[#141E18]">Haveli Grand Dhaba & Banquet, Murthal</div>
                     <div class="text-xs text-[#525B55]">350 Fresh Cooked Meals • Insulated Canisters</div>
                   </div>
@@ -175,7 +162,7 @@
                 <div class="flex items-start gap-3">
                   <div class="w-6 h-6 rounded bg-[#1B4332] text-white flex items-center justify-center font-mono text-[10px] font-bold shrink-0 mt-0.5">B</div>
                   <div>
-                    <div class="text-[10px] uppercase font-mono tracking-wider text-[#525B55]">Target Community Hub</div>
+                    <div class="text-xs font-mono text-[#525B55]">Target community hub</div>
                     <div class="font-bold text-sm text-[#141E18]">Samalkha Relief Langar #04</div>
                     <div class="text-xs text-[#525B55]">Receiving 350 portions for community distribution</div>
                   </div>
@@ -188,9 +175,9 @@
               <!-- Thermal Kinetic Telemetry Sensor Strip -->
               <div class="space-y-2.5 font-mono text-xs">
                 <div class="flex items-center justify-between text-[11px]">
-                  <span class="text-[#525B55] uppercase tracking-wider flex items-center gap-1.5">
+                  <span class="text-[#525B55] flex items-center gap-1.5">
                     <span class="w-2 h-2 rounded-full bg-[#1B4332]"></span>
-                    Core Food Temp Sensor:
+                    Core food temp sensor:
                   </span>
                   <span class="font-bold text-[#1B4332] text-xs">68.4°C (Safe Threshold &ge;60°C)</span>
                 </div>
@@ -200,8 +187,8 @@
                   <div class="bg-[#1B4332] h-full" style="width: 82%;"></div>
                 </div>
 
-                <div class="flex items-center justify-between text-[10px] text-[#525B55] pt-0.5">
-                  <span>Arrhenius Decay Safe Window:</span>
+                <div class="flex items-center justify-between text-xs text-[#525B55] pt-0.5">
+                  <span>Arrhenius decay safe window:</span>
                   <span class="font-bold text-[#141E18]">3h 42m Remaining</span>
                 </div>
               </div>
@@ -209,16 +196,16 @@
               <!-- Monospace Manifest Metadata Row -->
               <div class="mt-4 pt-3 border-t border-[#DCD9D0] grid grid-cols-3 divide-x divide-[#DCD9D0] text-center font-mono text-xs">
                 <div>
-                  <div class="text-[9px] uppercase tracking-wider text-[#525B55]">Carrier</div>
-                  <div class="font-bold text-[#141E18] text-[11px] mt-0.5">Tata Ace EV</div>
+                  <div class="text-xs text-[#525B55]">Carrier</div>
+                  <div class="font-bold text-[#141E18] text-xs mt-0.5">Tata Ace EV</div>
                 </div>
                 <div>
-                  <div class="text-[9px] uppercase tracking-wider text-[#525B55]">Payload</div>
-                  <div class="font-bold text-[#C84B31] text-[11px] mt-0.5">157.5 kg</div>
+                  <div class="text-xs text-[#525B55]">Payload</div>
+                  <div class="font-bold text-[#C84B31] text-xs mt-0.5">157.5 kg</div>
                 </div>
                 <div>
-                  <div class="text-[9px] uppercase tracking-wider text-[#525B55]">PoD PIN</div>
-                  <div class="font-bold text-[#1B4332] text-[11px] mt-0.5">#8492</div>
+                  <div class="text-xs text-[#525B55]">PoD PIN</div>
+                  <div class="font-bold text-[#1B4332] text-xs mt-0.5">#8492</div>
                 </div>
               </div>
 
@@ -238,12 +225,12 @@
                   <span class="ticket-barcode-bar w-2"></span>
                   <span class="ticket-barcode-bar w-1"></span>
                 </div>
-                <span class="font-mono text-[9px] text-[#525B55] tracking-widest uppercase">BV-8492 // GREEN-CORRIDOR</span>
+                <span class="font-mono text-xs text-[#525B55]">BV-8492 // Green corridor</span>
               </div>
 
               <!-- Direct Action Footer -->
               <div class="pt-2 border-t border-[#DCD9D0] flex items-center justify-between">
-                <span class="font-mono text-[10px] text-[#525B55] uppercase tracking-wider">Status: IN TRANSIT</span>
+                <span class="font-mono text-xs text-[#525B55]">Status: In transit</span>
                 <a href="volunteer.html" class="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-[#C84B31] hover:underline">
                   <span>Inspect on Courier Map</span>
                   <span>&rarr;</span>
@@ -267,8 +254,8 @@
         <!-- Section Title -->
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#DCD9D0] pb-4">
           <div>
-            <div class="font-mono text-xs uppercase tracking-wider text-[#1B4332] font-bold">
-              Real-Time Community Impact Ledger
+            <div class="font-mono text-xs text-[#1B4332] font-semibold">
+              Real-time community impact ledger
             </div>
             <h2 class="text-2xl sm:text-3xl font-bold font-display text-[#141E18] mt-1">
               Food Saved & Meals Delivered
@@ -291,12 +278,12 @@
           
           <!-- Column 1 -->
           <div class="p-6 sm:p-8 space-y-2">
-            <div class="font-mono text-[11px] uppercase text-[#525B55] font-semibold tracking-wider">
-              01 // Total Meals Given
+            <div class="font-mono text-xs text-[#525B55] font-medium">
+              01 // Total meals given
             </div>
             <div class="flex items-baseline gap-2">
               <span id="kpi-meals-served" class="metric-tabular text-3xl sm:text-5xl font-bold font-display text-[#141E18]">0</span>
-              <span class="text-xs font-bold text-[#1B4332] uppercase font-mono">Meals</span>
+              <span class="text-xs font-bold text-[#1B4332] font-mono">meals</span>
             </div>
             <p class="text-xs text-[#525B55] leading-relaxed">
               12,400 past meals + live verified deliveries.
@@ -305,12 +292,12 @@
 
           <!-- Column 2 -->
           <div class="p-6 sm:p-8 space-y-2">
-            <div class="font-mono text-[11px] uppercase text-[#525B55] font-semibold tracking-wider">
-              02 // Diverted Edible Biomass
+            <div class="font-mono text-xs text-[#525B55] font-medium">
+              02 // Diverted edible biomass
             </div>
             <div class="flex items-baseline gap-2">
               <span id="kpi-tons-diverted" class="metric-tabular text-3xl sm:text-5xl font-bold font-display text-[#141E18]">0.00</span>
-              <span class="text-xs font-bold text-[#B45309] uppercase font-mono">Tons</span>
+              <span class="text-xs font-bold text-[#B45309] font-mono">tons</span>
             </div>
             <p class="text-xs text-[#525B55] leading-relaxed">
               Weight of edible food saved (1 meal ≈ 450 grams).
@@ -319,12 +306,12 @@
 
           <!-- Column 3 -->
           <div class="p-6 sm:p-8 space-y-2">
-            <div class="font-mono text-[11px] uppercase text-[#525B55] font-semibold tracking-wider">
-              03 // Active Pickups
+            <div class="font-mono text-xs text-[#525B55] font-medium">
+              03 // Active pickups
             </div>
             <div class="flex items-baseline gap-2">
               <span id="kpi-active-pickups" class="metric-tabular text-3xl sm:text-5xl font-bold font-display text-[#141E18]">0</span>
-              <span class="text-xs font-bold text-[#C84B31] uppercase font-mono">Batches</span>
+              <span class="text-xs font-bold text-[#C84B31] font-mono">batches</span>
             </div>
             <p class="text-xs text-[#525B55] leading-relaxed">
               Batches waiting for a courier or on the road right now.
@@ -333,12 +320,12 @@
 
           <!-- Column 4 -->
           <div class="p-6 sm:p-8 space-y-2">
-            <div class="font-mono text-[11px] uppercase text-[#525B55] font-semibold tracking-wider">
-              04 // Avoided CO₂ Emissions
+            <div class="font-mono text-xs text-[#525B55] font-medium">
+              04 // Avoided CO₂ emissions
             </div>
             <div class="flex items-baseline gap-2">
               <span id="kpi-co2-saved" class="metric-tabular text-3xl sm:text-5xl font-bold font-display text-[#141E18]">0</span>
-              <span class="text-xs font-bold text-[#1B4332] uppercase font-mono">kg CO₂</span>
+              <span class="text-xs font-bold text-[#1B4332] font-mono">kg CO₂</span>
             </div>
             <p class="text-xs text-[#525B55] leading-relaxed">
               Food rotting in landfills creates gas; saving it protects our air.
@@ -456,14 +443,14 @@
           <div class="hidden md:block overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
               <thead>
-                <tr class="bg-[#EFECE6] border-b border-[#DCD9D0] text-[11px] uppercase tracking-wider text-[#525B55] font-mono">
+                <tr class="bg-[#EFECE6] border-b border-[#DCD9D0] text-xs font-semibold text-[#525B55] font-mono">
                   <th class="py-3 px-4 sm:px-6">ID</th>
-                  <th class="py-3 px-4">Donated By</th>
-                  <th class="py-3 px-4">Food Items</th>
+                  <th class="py-3 px-4">Donated by</th>
+                  <th class="py-3 px-4">Food items</th>
                   <th class="py-3 px-4">Quantity</th>
-                  <th class="py-3 px-4">Safety Check</th>
+                  <th class="py-3 px-4">Safety check</th>
                   <th class="py-3 px-4">Status</th>
-                  <th class="py-3 px-4">Courier & Destination</th>
+                  <th class="py-3 px-4">Courier &amp; destination</th>
                   <th class="py-3 px-4 text-right">Details</th>
                 </tr>
               </thead>
@@ -509,7 +496,7 @@
       <div class="max-w-7xl mx-auto">
         <div class="px-6 sm:px-8 py-5 border-b border-[#DCD9D0] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <div class="font-mono text-[10px] uppercase tracking-widest text-[#C84B31] font-bold">Standard Operating Procedure</div>
+            <div class="font-mono text-xs text-[#C84B31] font-semibold">Standard operating procedure</div>
             <h2 class="font-display text-2xl font-bold text-[#141E18]">Corridor Food Recovery Protocol (3 Phases)</h2>
           </div>
           <span class="font-mono text-xs text-[#525B55] border border-[#DCD9D0] bg-[#FAF9F6] px-2.5 py-1">
@@ -520,12 +507,12 @@
           
           <!-- Phase 1 -->
           <div class="p-6 sm:p-8 space-y-3">
-            <div class="font-mono text-xs uppercase tracking-widest text-[#C84B31] font-bold">Phase 01 // Intake &amp; Thermal Gate</div>
+            <div class="font-mono text-xs text-[#C84B31] font-semibold">Phase 01 // Intake &amp; thermal gate</div>
             <h3 class="font-display text-xl font-bold text-[#141E18]">Mandatory FSSAI Temperature Check</h3>
             <p class="text-xs sm:text-sm text-[#525B55] leading-relaxed">
               Commercial kitchens log cooking timestamp, holding temperature (&gt;60°C hot or &lt;5°C cold), and container hygiene before dispatch authorization unlocks.
             </p>
-            <div class="pt-2 font-mono text-[11px] text-[#1B4332] flex items-center gap-1.5">
+            <div class="pt-2 font-mono text-xs text-[#1B4332] flex items-center gap-1.5">
               <span class="w-1.5 h-1.5 rounded-full bg-[#1B4332]"></span>
               <span>Zero-tolerance safety gate verified</span>
             </div>
@@ -533,12 +520,12 @@
 
           <!-- Phase 2 -->
           <div class="p-6 sm:p-8 space-y-3">
-            <div class="font-mono text-xs uppercase tracking-widest text-[#C84B31] font-bold">Phase 02 // Corridor Dispatch &amp; Proximity Routing</div>
+            <div class="font-mono text-xs text-[#C84B31] font-semibold">Phase 02 // Corridor dispatch &amp; proximity routing</div>
             <h3 class="font-display text-xl font-bold text-[#141E18]">Dynamic Isochrone Fleet Allocation</h3>
             <p class="text-xs sm:text-sm text-[#525B55] leading-relaxed">
               Volunteer couriers within the 15-minute emergency reachability isochrone receive broadcast notifications with OSRM street-level waypoint routing.
             </p>
-            <div class="pt-2 font-mono text-[11px] text-[#B45309] flex items-center gap-1.5">
+            <div class="pt-2 font-mono text-xs text-[#B45309] flex items-center gap-1.5">
               <span class="w-1.5 h-1.5 rounded-full bg-[#B45309]"></span>
               <span>Sub-48 minute average transit</span>
             </div>
@@ -546,12 +533,12 @@
 
           <!-- Phase 3 -->
           <div class="p-6 sm:p-8 space-y-3">
-            <div class="font-mono text-xs uppercase tracking-widest text-[#C84B31] font-bold">Phase 03 // Tamper-Evident PoD Handover</div>
+            <div class="font-mono text-xs text-[#C84B31] font-semibold">Phase 03 // Tamper-evident PoD handover</div>
             <h3 class="font-display text-xl font-bold text-[#141E18]">Mutual 4-Digit PIN Settlement</h3>
             <p class="text-xs sm:text-sm text-[#525B55] leading-relaxed">
               Shelter coordinators verify the physical dispatch docket and exchange the cryptographic 4-digit PIN, transitioning state to Delivered with zero diversion.
             </p>
-            <div class="pt-2 font-mono text-[11px] text-[#141E18] flex items-center gap-1.5">
+            <div class="pt-2 font-mono text-xs text-[#141E18] flex items-center gap-1.5">
               <span class="w-1.5 h-1.5 rounded-full bg-[#141E18]"></span>
               <span>Full chain-of-custody audit trail</span>
             </div>
@@ -584,7 +571,7 @@
 
       <div class="space-y-3 text-xs">
         <div>
-          <div class="font-mono uppercase text-[#525B55] font-semibold text-[10px] mb-1">Food Items</div>
+          <div class="font-mono text-xs text-[#525B55] font-semibold mb-1">Food items</div>
           <p id="modal-food-desc" class="p-3 bg-[#F7F5F0] border border-[#DCD9D0] rounded text-[#141E18] leading-relaxed">
             Description...
           </p>
@@ -592,29 +579,29 @@
 
         <div class="grid grid-cols-3 gap-2 text-center font-mono">
           <div class="p-2.5 bg-[#F7F5F0] border border-[#DCD9D0] rounded">
-            <span class="text-[10px] text-[#525B55] uppercase">Meals</span>
+            <span class="text-xs text-[#525B55]">Meals</span>
             <div id="modal-servings" class="font-bold text-sm text-[#141E18] mt-0.5">0</div>
           </div>
           <div class="p-2.5 bg-[#F7F5F0] border border-[#DCD9D0] rounded">
-            <span class="text-[10px] text-[#525B55] uppercase">Holding Temp</span>
+            <span class="text-xs text-[#525B55]">Holding temp</span>
             <div id="modal-temperature" class="font-bold text-sm text-[#B45309] mt-0.5">65°C</div>
           </div>
           <div class="p-2.5 bg-[#F7F5F0] border border-[#DCD9D0] rounded">
-            <span class="text-[10px] text-[#525B55] uppercase">Eat Within</span>
+            <span class="text-xs text-[#525B55]">Eat within</span>
             <div id="modal-expiry" class="font-bold text-sm text-[#1B4332] mt-0.5">4h left</div>
           </div>
         </div>
 
         <div class="p-3 bg-[#E8F3EE] border border-[#A3C9B8] rounded text-[#1B4332] space-y-1">
-          <div class="font-bold font-mono text-[11px] flex items-center gap-1.5">
+          <div class="font-bold font-mono text-xs flex items-center gap-1.5">
             <svg class="w-3.5 h-3.5 text-[#1B4332]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
-            Safety Checks Passed
+            Safety checks passed
           </div>
-          <div class="text-[11px] leading-snug">Visual check passed, clean food containers used, kept hot and fresh.</div>
+          <div class="text-xs leading-snug">Visual check passed, clean food containers used, kept hot and fresh.</div>
         </div>
 
         <div class="p-3 bg-[#F7F5F0] border border-[#DCD9D0] rounded space-y-0.5">
-          <div class="font-mono text-[10px] text-[#525B55] uppercase">Delivery Status</div>
+          <div class="font-mono text-xs text-[#525B55]">Delivery status</div>
           <div id="modal-logistics-text" class="text-[#141E18] font-medium text-xs">
             Waiting for courier
           </div>

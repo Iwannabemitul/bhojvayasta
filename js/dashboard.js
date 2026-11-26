@@ -78,15 +78,67 @@
     modalEl.addEventListener('keydown', handleKeyDown);
   }
 
+  /**
+   * GSAP Metric Card Entrances (Adhering to <150ms Doherty threshold):
+   * Fluid staggered entrance for architectural ledger cards on initialization.
+   */
+  function animateCardEntrances() {
+    if (global.gsap && typeof global.gsap.from === 'function') {
+      const cards = document.querySelectorAll('.architectural-ledger-strip > div');
+      if (cards && cards.length > 0) {
+        global.gsap.from(cards, {
+          opacity: 0,
+          y: 8,
+          duration: 0.35,
+          stagger: 0.04, // 0ms, 40ms, 80ms, 120ms - strictly adheres to <150ms Doherty threshold
+          ease: 'power2.out',
+          clearProps: 'all'
+        });
+      }
+    }
+  }
+
   function easeOutQuad(t) {
     return t * (2 - t);
   }
 
-  function animateNumber(element, target, duration = 1000, decimals = 0) {
+  /**
+   * Fluid staggered counter animation adhering to Doherty threshold (<150ms response).
+   * Uses GSAP if available on window, falling back to requestAnimationFrame.
+   */
+  function animateNumber(element, target, duration = 800, decimals = 0, delay = 0) {
     if (!element) return;
     const start = parseFloat(element.getAttribute('data-current-val') || 0);
-    const startTime = performance.now();
 
+    if (global.gsap && typeof global.gsap.to === 'function') {
+      const counterObj = { val: start };
+      const durationSec = Math.min(duration / 1000, 0.75);
+      global.gsap.to(counterObj, {
+        val: target,
+        duration: durationSec,
+        delay: delay,
+        ease: 'power2.out',
+        onUpdate: function () {
+          if (decimals > 0) {
+            element.textContent = counterObj.val.toFixed(decimals);
+          } else {
+            element.textContent = Math.round(counterObj.val).toLocaleString('en-IN');
+          }
+        },
+        onComplete: function () {
+          element.setAttribute('data-current-val', target);
+          if (decimals > 0) {
+            element.textContent = Number(target).toFixed(decimals);
+          } else {
+            element.textContent = Math.round(target).toLocaleString('en-IN');
+          }
+        }
+      });
+      return;
+    }
+
+    // Fallback if GSAP is not present on window
+    const startTime = performance.now();
     function updateCounter(currentTime) {
       const elapsed = currentTime - startTime;
       const progress = Math.min(elapsed / duration, 1);
@@ -104,33 +156,41 @@
       } else {
         element.setAttribute('data-current-val', target);
         if (decimals > 0) {
-          element.textContent = target.toFixed(decimals);
+          element.textContent = Number(target).toFixed(decimals);
         } else {
           element.textContent = Math.round(target).toLocaleString('en-IN');
         }
       }
     }
 
-    requestAnimationFrame(updateCounter);
+    if (delay > 0) {
+      setTimeout(() => requestAnimationFrame(updateCounter), delay * 1000);
+    } else {
+      requestAnimationFrame(updateCounter);
+    }
   }
 
-  function updateKPIs() {
+  function updateKPIs(isInitial = false) {
     if (!global.BhojStore) return;
 
     try {
       const metrics = global.BhojStore.getImpactMetrics();
 
-      const mealsEl = document.getElementById('kpi-meals-served');
-      const tonsEl = document.getElementById('kpi-tons-diverted');
-      const pickupsEl = document.getElementById('kpi-active-pickups');
-      const co2El = document.getElementById('kpi-co2-saved');
+      const kpiConfigs = [
+        { el: document.getElementById('kpi-meals-served'), val: metrics.totalMealsServed, dec: 0 },
+        { el: document.getElementById('kpi-tons-diverted'), val: metrics.metricTonsDiverted, dec: 2 },
+        { el: document.getElementById('kpi-active-pickups'), val: metrics.activePickupsCount, dec: 0 },
+        { el: document.getElementById('kpi-co2-saved'), val: metrics.co2SavedKg, dec: 0 }
+      ];
 
-      animateNumber(mealsEl, metrics.totalMealsServed, 900, 0);
-      animateNumber(tonsEl, metrics.metricTonsDiverted, 900, 2);
-      animateNumber(pickupsEl, metrics.activePickupsCount, 800, 0);
-      animateNumber(co2El, metrics.co2SavedKg, 900, 0);
+      kpiConfigs.forEach((kpi, idx) => {
+        if (!kpi.el) return;
+        // Stagger offsets on initial load (0ms, 35ms, 70ms, 105ms - strictly <150ms Doherty threshold)
+        const delay = isInitial ? (idx * 0.035) : 0;
+        animateNumber(kpi.el, kpi.val, 700, kpi.dec, delay);
+      });
 
-      // Hero ticker update
+      // Hero ticker update (if elements present)
       const tickerTextEl = document.getElementById('hero-ticker-text');
       const heroBadgeEl = document.getElementById('hero-badge-count');
 
@@ -533,11 +593,11 @@
 
               <div class="grid grid-cols-2 divide-x divide-[#DCD9D0] border-y border-[#DCD9D0] py-2 my-1 text-xs font-mono">
                 <div class="px-2">
-                  <span class="text-[9px] uppercase tracking-wider text-[#525B55] block">Total Food</span>
+                  <span class="text-xs text-[#525B55] block">Total food</span>
                   <div class="font-bold text-[#141E18] text-sm tabular-nums mt-0.5">${item.servings} <span class="text-[11px] font-normal text-[#525B55]">meals (~${weightKg}kg)</span></div>
                 </div>
                 <div class="px-2">
-                  <span class="text-[9px] uppercase tracking-wider text-[#525B55] block">Safety Check</span>
+                  <span class="text-xs text-[#525B55] block">Safety check</span>
                   <div class="font-bold text-[#1B4332] text-xs mt-0.5">Verified (${escapeHtml(item.storageTemp || 'Fresh')})</div>
                 </div>
               </div>
@@ -746,7 +806,8 @@
     setupEventListeners();
     setupStoreSubscription();
 
-    updateKPIs();
+    animateCardEntrances();
+    updateKPIs(true);
     updateCharts();
     renderLedger();
 

@@ -417,11 +417,11 @@
 
           ${
             item.status === 'Available'
-              ? `<button type="button" onclick="window.BhojVolunteerTriggerAccept('${item.id}')" class="w-full py-1.5 rounded text-xs font-semibold uppercase tracking-wider text-white bg-[#C84B31] hover:bg-[#A83820] cursor-pointer">
+              ? `<button type="button" onclick="window.BhojVolunteerTriggerAccept('${item.id}')" class="w-full min-h-[44px] py-2 px-4 rounded text-xs font-semibold uppercase tracking-wider text-white bg-[#C84B31] hover:bg-[#A83820] cursor-pointer flex items-center justify-center">
                   I'll Pick This Up
                 </button>`
               : item.status === 'In-Transit'
-              ? `<button type="button" onclick="window.BhojVolunteerTriggerComplete('${item.id}')" class="w-full py-1.5 rounded text-xs font-semibold uppercase tracking-wider text-white bg-[#B45309] hover:bg-[#92400e] cursor-pointer">
+              ? `<button type="button" onclick="window.BhojVolunteerTriggerComplete('${item.id}')" class="w-full min-h-[44px] py-2 px-4 rounded text-xs font-semibold uppercase tracking-wider text-white bg-[#B45309] hover:bg-[#92400e] cursor-pointer flex items-center justify-center">
                   Mark as Delivered
                 </button>`
               : `<div class="text-center text-[#525B55] font-mono text-[11px]">Delivered to ${escapeHtml(item.targetShelter || 'Shelter')}</div>`
@@ -596,15 +596,15 @@
       if (actionBtn) {
         if (dispatch.status === 'Available') {
           actionBtn.textContent = "I'll Pick This Up";
-          actionBtn.className = 'btn-primary px-4 py-2 text-xs font-semibold uppercase tracking-wider shrink-0 cursor-pointer';
+          actionBtn.className = 'btn-primary min-h-[44px] px-5 py-2 text-xs font-semibold uppercase tracking-wider shrink-0 cursor-pointer flex items-center justify-center';
           actionBtn.onclick = () => openShelterAssignModal(dispatch.id);
         } else if (dispatch.status === 'In-Transit') {
           actionBtn.textContent = 'Mark as Delivered';
-          actionBtn.className = 'px-4 py-2 rounded text-xs font-semibold uppercase tracking-wider text-white bg-[#B45309] hover:bg-[#92400e] shrink-0 cursor-pointer';
+          actionBtn.className = 'min-h-[44px] px-5 py-2 rounded text-xs font-semibold uppercase tracking-wider text-white bg-[#B45309] hover:bg-[#92400e] shrink-0 cursor-pointer flex items-center justify-center';
           actionBtn.onclick = () => completeDelivery(dispatch.id);
         } else {
           actionBtn.textContent = 'Delivered';
-          actionBtn.className = 'btn-secondary px-4 py-2 text-xs font-semibold text-[#525B55] shrink-0 cursor-default';
+          actionBtn.className = 'btn-secondary min-h-[44px] px-5 py-2 text-xs font-semibold text-[#525B55] shrink-0 cursor-default flex items-center justify-center';
           actionBtn.onclick = null;
         }
       }
@@ -752,7 +752,12 @@
     if (overlay) overlay.classList.add('hidden');
 
     document.querySelectorAll('.courier-card').forEach((c) => {
-      c.classList.remove('bg-[#F0FDF4]', 'border-l-4', 'border-l-[#1B4332]');
+      c.classList.remove('bg-[#F0FDF4]', 'border-l-[#1B4332]', 'shadow-md', 'ring-1', 'ring-[#1B4332]/25');
+      if (c.getAttribute('data-urgent') === 'true') {
+        c.classList.add('border-l-4', 'border-l-[#C84B31]', 'bg-[#FFF8F6]');
+      } else {
+        c.classList.add('border-l-4', 'border-l-[#DCD9D0]', 'bg-white');
+      }
     });
 
     updateDynamicLegend();
@@ -771,12 +776,18 @@
     if (!item) return;
 
     document.querySelectorAll('.courier-card').forEach((c) => {
-      c.classList.remove('bg-[#F0FDF4]', 'border-l-4', 'border-l-[#1B4332]');
+      c.classList.remove('bg-[#F0FDF4]', 'border-l-[#1B4332]', 'shadow-md', 'ring-1', 'ring-[#1B4332]/25');
+      if (c.getAttribute('data-urgent') === 'true') {
+        c.classList.add('border-l-4', 'border-l-[#C84B31]', 'bg-[#FFF8F6]');
+      } else {
+        c.classList.add('border-l-4', 'border-l-[#DCD9D0]', 'bg-white');
+      }
     });
 
     const targetCard = document.getElementById(`card-${item.id}`);
     if (targetCard) {
-      targetCard.classList.add('bg-[#F0FDF4]', 'border-l-4', 'border-l-[#1B4332]');
+      targetCard.classList.remove('border-l-[#C84B31]', 'border-l-[#DCD9D0]', 'bg-[#FFF8F6]', 'bg-white');
+      targetCard.classList.add('bg-[#F0FDF4]', 'border-l-4', 'border-l-[#1B4332]', 'shadow-md', 'ring-1', 'ring-[#1B4332]/25');
       if (scrollFeed) {
         targetCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
@@ -896,15 +907,24 @@
         if (item.status === 'In-Transit') statusPillClass = 'status-intransit';
         if (item.status === 'Delivered') statusPillClass = 'status-delivered';
 
+        const isUrgent = expiry.isUrgent && item.status === 'Available';
         const isSelected = item.id === activeSelectedDispatchId;
-        const statusAccent = isSelected
-          ? 'bg-[#F0FDF4] border-l-4 border-l-[#1B4332] shadow-md ring-1 ring-[#1B4332]/25'
-          : (item.status === 'Available' ? 'border-l-4 border-l-[#1B4332] hover:bg-[#FAF9F6]' : 'border-l-4 border-l-[#B45309] hover:bg-[#FAF9F6]');
+
+        // Von Restorff isolation effect: Highlight only urgent pickups (< 2h shelf-life) with warm terracotta, keeping standard cards calm
+        let statusAccent;
+        if (isSelected) {
+          statusAccent = 'bg-[#F0FDF4] border-l-4 border-l-[#1B4332] shadow-md ring-1 ring-[#1B4332]/25';
+        } else if (isUrgent) {
+          statusAccent = 'border-l-4 border-l-[#C84B31] bg-[#FFF8F6] hover:bg-[#FFF2EE] shadow-sm';
+        } else {
+          statusAccent = 'border-l-4 border-l-[#DCD9D0] bg-white hover:bg-[#FAF9F6]';
+        }
 
         return `
           <div id="card-${item.id}"
                data-action="focus-dispatch"
                data-dispatch-id="${item.id}"
+               data-urgent="${isUrgent}"
                tabindex="0"
                role="button"
                aria-label="Dispatch ${item.id} from ${escapeHtml(item.donorName)}, ${item.servings} servings, ${distKm} kilometers away. Press Enter or Space to inspect on map."
@@ -918,8 +938,8 @@
                   <span class="font-mono font-bold text-[#141E18] text-xs">${item.id}</span>
                   <span class="text-[#DCD9D0]">&bull;</span>
                   ${typeBadge}
-                  ${expiry.isUrgent && item.status === 'Available'
-                    ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-[#FEF2F2] text-[#C84B31] border border-[#FCA5A5] pulse-critical-badge">Urgent (&lt;2h)</span>`
+                  ${isUrgent
+                    ? `<span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#FEF2F2] text-[#C84B31] border border-[#FCA5A5] pulse-critical-badge">Urgent (&lt;2h)</span>`
                     : ''}
                 </div>
                 <h3 class="text-sm sm:text-base font-bold text-[#141E18] mt-1 font-display">
@@ -980,13 +1000,13 @@
 
               ${
                 item.status === 'Available'
-                  ? `<button type="button" data-action="accept-dispatch" data-dispatch-id="${item.id}" onclick="window.BhojVolunteerTriggerAccept('${item.id}')" class="btn-primary px-4 py-1.5 text-xs uppercase tracking-wider cursor-pointer">
+                  ? `<button type="button" data-action="accept-dispatch" data-dispatch-id="${item.id}" onclick="window.BhojVolunteerTriggerAccept('${item.id}')" class="btn-primary min-h-[44px] px-5 py-2.5 text-xs font-bold uppercase tracking-wider cursor-pointer flex items-center justify-center">
                       I'll Pick This Up
                     </button>`
                   : item.status === 'In-Transit'
                   ? `<div class="flex items-center gap-2">
                       <span class="text-[11px] font-mono text-[#B45309] hidden sm:inline">To: ${escapeHtml(item.targetShelter || 'Shelter')}</span>
-                      <button type="button" data-action="complete-dispatch" data-dispatch-id="${item.id}" onclick="window.BhojVolunteerTriggerComplete('${item.id}')" class="px-4 py-1.5 rounded text-xs font-semibold uppercase tracking-wider text-white bg-[#B45309] hover:bg-[#92400e] cursor-pointer">
+                      <button type="button" data-action="complete-dispatch" data-dispatch-id="${item.id}" onclick="window.BhojVolunteerTriggerComplete('${item.id}')" class="min-h-[44px] px-4 py-2 rounded text-xs font-semibold uppercase tracking-wider text-white bg-[#B45309] hover:bg-[#92400e] cursor-pointer flex items-center justify-center">
                         Mark as Delivered
                       </button>
                     </div>`
@@ -1000,6 +1020,18 @@
         `;
       })
       .join('');
+
+    // GSAP staggered entrance (opacity 0, y 12, stagger 0.04, ease power2.out) on .courier-card
+    if (typeof gsap !== 'undefined' && typeof gsap.from === 'function') {
+      gsap.from('.courier-card', {
+        opacity: 0,
+        y: 12,
+        stagger: 0.04,
+        ease: 'power2.out',
+        duration: 0.35,
+        clearProps: 'transform,opacity'
+      });
+    }
   }
 
   // ==========================================
@@ -1069,6 +1101,11 @@
         .join('');
     }
 
+    const chkAgeConsent = document.getElementById('chk-age-consent');
+    const errAgeConsent = document.getElementById('chk-age-consent-error');
+    if (chkAgeConsent) chkAgeConsent.checked = false;
+    if (errAgeConsent) errAgeConsent.classList.add('hidden');
+
     modal.classList.remove('hidden');
     trapModalFocus(modal, closeShelterAssignModal);
   }
@@ -1076,6 +1113,8 @@
   function closeShelterAssignModal() {
     const modal = document.getElementById('shelter-assign-modal');
     if (modal) modal.classList.add('hidden');
+    const errAgeConsent = document.getElementById('chk-age-consent-error');
+    if (errAgeConsent) errAgeConsent.classList.add('hidden');
     pendingAcceptDispatchId = null;
   }
 
@@ -1088,9 +1127,30 @@
     if (closeBtn) closeBtn.onclick = closeShelterAssignModal;
     if (cancelBtn) cancelBtn.onclick = closeShelterAssignModal;
 
+    const chkAgeConsent = document.getElementById('chk-age-consent');
+    const errAgeConsent = document.getElementById('chk-age-consent-error');
+    if (chkAgeConsent) {
+      chkAgeConsent.addEventListener('change', function () {
+        if (this.checked && errAgeConsent) {
+          errAgeConsent.classList.add('hidden');
+        }
+      });
+    }
+
     if (confirmBtn) {
       confirmBtn.onclick = function () {
         if (!pendingAcceptDispatchId || !global.BhojStore) return;
+
+        // Guard claiming pickup by verifying #chk-age-consent is checked if modal is shown
+        const isModalVisible = modal && !modal.classList.contains('hidden');
+        if (isModalVisible && chkAgeConsent && !chkAgeConsent.checked) {
+          if (errAgeConsent) errAgeConsent.classList.remove('hidden');
+          chkAgeConsent.focus();
+          if (global.BhojToast) {
+            global.BhojToast.error('Please confirm the Age & Responsibility policy before claiming.');
+          }
+          return;
+        }
 
         const selectedRadio = document.querySelector('input[name="targetShelter"]:checked');
         const chosenShelter = selectedRadio ? selectedRadio.value : 'Community Shelter';
@@ -1242,9 +1302,31 @@
           if (celebrateModal) {
             document.getElementById('celebrate-volunteer-name').textContent = volunteerName;
             document.getElementById('celebrate-meals-count').textContent = `${updated.servings} serv`;
-            document.getElementById('celebrate-kg-count').textContent = `~${(updated.servings * 0.45).toFixed(1)} kg`;
+            const kgSaved = (updated.servings * 0.45).toFixed(1);
+            document.getElementById('celebrate-kg-count').textContent = `~${kgSaved} kg`;
+            const co2Count = document.getElementById('celebrate-co2-count');
+            if (co2Count) {
+              co2Count.textContent = `~${(kgSaved * 1.9).toFixed(1)} kg`;
+            }
+            const shelterEl = document.getElementById('celebrate-shelter-name');
+            if (shelterEl) {
+              shelterEl.textContent = updated.targetShelter || 'the recipient shelter';
+            }
+            const timestampEl = document.getElementById('celebrate-timestamp');
+            if (timestampEl) {
+              timestampEl.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            }
             celebrateModal.classList.remove('hidden');
             trapModalFocus(celebrateModal, () => celebrateModal.classList.add('hidden'));
+
+            if (typeof gsap !== 'undefined' && typeof gsap.from === 'function') {
+              gsap.from('#delivery-celebrate-modal > div', {
+                scale: 0.9,
+                opacity: 0,
+                duration: 0.35,
+                ease: 'back.out(1.7)'
+              });
+            }
           }
 
           if (global.BhojToast) {

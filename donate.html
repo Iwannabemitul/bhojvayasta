@@ -62,6 +62,9 @@
   <!-- Lucide Icons CDN -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
+  <!-- GSAP 3.12 CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+
   <!-- Core Custom Stylesheet -->
   <link rel="stylesheet" href="css/styles.css">
 </head>
@@ -92,14 +95,14 @@
             <span class="w-2 h-2 rounded-full bg-[#1B4332]"></span>
             <div>
               <div class="font-mono text-[10px] uppercase text-[#525B55] font-semibold">Food Safety</div>
-              <div class="font-bold text-[#141E18]">Verified Safe</div>
+              <div class="font-bold text-[#141E18]">FSSAI Hygiene Gate</div>
             </div>
           </div>
           <div class="p-3 bg-white border border-[#DCD9D0] rounded flex items-center gap-3 text-xs">
-            <span class="w-2 h-2 rounded-full bg-[#B45309]"></span>
+            <span class="w-2 h-2 rounded-full bg-[#C84B31]"></span>
             <div>
-              <div class="font-mono text-[10px] uppercase text-[#525B55] font-semibold">Average Pickup</div>
-              <div class="font-bold text-[#B45309] font-mono">&lt; 15 Mins</div>
+              <div class="font-mono text-[10px] uppercase text-[#525B55] font-semibold">Courier Network</div>
+              <div class="font-bold text-[#141E18] font-mono">NH-44 Corridor</div>
             </div>
           </div>
         </div>
@@ -116,41 +119,41 @@
           
           <div class="card-surface rounded overflow-hidden shadow-sm border border-[#DCD9D0]">
             
-            <!-- 4-STEP INTERACTIVE TAB BAR -->
+            <!-- 4-STEP INTERACTIVE TAB BAR (Clean non-pill editorial tabs) -->
             <div role="tablist" class="grid grid-cols-2 md:grid-cols-4 border-b border-[#DCD9D0] bg-[#FAF9F6] text-xs font-mono" id="donation-tab-bar">
               
               <!-- Tab 1: Your Details -->
-              <button type="button" role="tab" id="tab-btn-1" data-step="1" aria-selected="true" class="step-tab-btn active p-2.5 sm:p-3.5 text-left border-r border-[#DCD9D0] border-b-2 border-b-[#C84B31] bg-white transition-all flex items-start gap-2">
-                <span class="step-tab-badge w-5 h-5 rounded bg-[#C84B31] text-white flex items-center justify-center font-bold text-[10px] shrink-0 transition-colors">1</span>
-                <div class="space-y-0.5 min-w-0">
-                  <div class="text-[9px] uppercase font-bold text-[#C84B31] tracking-wider step-tab-num">Step 1</div>
+              <button type="button" role="tab" id="tab-btn-1" data-step="1" aria-selected="true" class="step-tab-btn active p-3 sm:p-4 text-left border-r border-[#DCD9D0] border-b-2 border-b-[#C84B31] bg-white transition-all flex items-start gap-2.5">
+                <span class="step-tab-badge w-5 h-5 rounded-none bg-[#C84B31] text-white flex items-center justify-center font-bold text-[10px] shrink-0 font-mono transition-colors">01</span>
+                <div class="space-y-1 min-w-0">
+                  <div class="text-[9px] uppercase font-bold text-[#C84B31] tracking-wider step-tab-num">Step 01</div>
                   <div class="font-display font-bold text-[#141E18] text-xs sm:text-[13px] leading-tight whitespace-nowrap">Your Details</div>
                 </div>
               </button>
 
               <!-- Tab 2: Food & Quantity -->
-              <button type="button" role="tab" id="tab-btn-2" data-step="2" aria-selected="false" class="step-tab-btn p-2.5 sm:p-3.5 text-left border-r border-[#DCD9D0] border-b-2 border-b-transparent hover:bg-white/60 transition-all flex items-start gap-2">
-                <span class="step-tab-badge w-5 h-5 rounded bg-[#EFECE6] text-[#525B55] flex items-center justify-center font-bold text-[10px] shrink-0 transition-colors">2</span>
-                <div class="space-y-0.5 min-w-0">
-                  <div class="text-[9px] uppercase font-bold text-[#525B55] tracking-wider step-tab-num">Step 2</div>
+              <button type="button" role="tab" id="tab-btn-2" data-step="2" aria-selected="false" class="step-tab-btn p-3 sm:p-4 text-left border-r border-[#DCD9D0] border-b-2 border-b-transparent hover:bg-white/60 transition-all flex items-start gap-2.5">
+                <span class="step-tab-badge w-5 h-5 rounded-none bg-[#EFECE6] text-[#525B55] flex items-center justify-center font-bold text-[10px] shrink-0 font-mono transition-colors">02</span>
+                <div class="space-y-1 min-w-0">
+                  <div class="text-[9px] uppercase font-bold text-[#525B55] tracking-wider step-tab-num">Step 02</div>
                   <div class="font-display font-bold text-[#141E18] text-xs sm:text-[13px] leading-tight whitespace-nowrap">Food Details</div>
                 </div>
               </button>
 
               <!-- Tab 3: Pickup Address -->
-              <button type="button" role="tab" id="tab-btn-3" data-step="3" aria-selected="false" class="step-tab-btn p-2.5 sm:p-3.5 text-left border-r border-[#DCD9D0] border-b-2 border-b-transparent hover:bg-white/60 transition-all flex items-start gap-2">
-                <span class="step-tab-badge w-5 h-5 rounded bg-[#EFECE6] text-[#525B55] flex items-center justify-center font-bold text-[10px] shrink-0 transition-colors">3</span>
-                <div class="space-y-0.5 min-w-0">
-                  <div class="text-[9px] uppercase font-bold text-[#525B55] tracking-wider step-tab-num">Step 3</div>
+              <button type="button" role="tab" id="tab-btn-3" data-step="3" aria-selected="false" class="step-tab-btn p-3 sm:p-4 text-left border-r border-[#DCD9D0] border-b-2 border-b-transparent hover:bg-white/60 transition-all flex items-start gap-2.5">
+                <span class="step-tab-badge w-5 h-5 rounded-none bg-[#EFECE6] text-[#525B55] flex items-center justify-center font-bold text-[10px] shrink-0 font-mono transition-colors">03</span>
+                <div class="space-y-1 min-w-0">
+                  <div class="text-[9px] uppercase font-bold text-[#525B55] tracking-wider step-tab-num">Step 03</div>
                   <div class="font-display font-bold text-[#141E18] text-xs sm:text-[13px] leading-tight whitespace-nowrap">Pickup Point</div>
                 </div>
               </button>
 
               <!-- Tab 4: Safety Checklist -->
-              <button type="button" role="tab" id="tab-btn-4" data-step="4" aria-selected="false" class="step-tab-btn p-2.5 sm:p-3.5 text-left border-b-2 border-b-transparent hover:bg-white/60 transition-all flex items-start gap-2">
-                <span class="step-tab-badge w-5 h-5 rounded bg-[#EFECE6] text-[#525B55] flex items-center justify-center font-bold text-[10px] shrink-0 transition-colors">4</span>
-                <div class="space-y-0.5 min-w-0">
-                  <div class="text-[9px] uppercase font-bold text-[#525B55] tracking-wider step-tab-num">Step 4</div>
+              <button type="button" role="tab" id="tab-btn-4" data-step="4" aria-selected="false" class="step-tab-btn p-3 sm:p-4 text-left border-b-2 border-b-transparent hover:bg-white/60 transition-all flex items-start gap-2.5">
+                <span class="step-tab-badge w-5 h-5 rounded-none bg-[#EFECE6] text-[#525B55] flex items-center justify-center font-bold text-[10px] shrink-0 font-mono transition-colors">04</span>
+                <div class="space-y-1 min-w-0">
+                  <div class="text-[9px] uppercase font-bold text-[#525B55] tracking-wider step-tab-num">Step 04</div>
                   <div class="font-display font-bold text-[#141E18] text-xs sm:text-[13px] leading-tight whitespace-nowrap">Safety Checks</div>
                 </div>
               </button>
@@ -171,7 +174,7 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div class="sm:col-span-2">
-                    <label for="donor-name" class="block text-xs font-bold uppercase tracking-wider text-[#525B55] mb-1.5">
+                    <label for="donor-name" class="block text-xs font-bold uppercase tracking-wider text-[#525B55] mb-2">
                       Kitchen or Organization Name <span class="text-[#C84B31]">*</span>
                     </label>
                     <input id="donor-name" type="text" required placeholder="e.g. Grand Imperial Banquet, TechSpace Canteen" class="bhoj-input text-sm">
@@ -183,7 +186,7 @@
                   </div>
 
                   <div>
-                    <label for="donor-category" class="block text-xs font-bold uppercase tracking-wider text-[#525B55] mb-1.5">
+                    <label for="donor-category" class="block text-xs font-bold uppercase tracking-wider text-[#525B55] mb-2">
                       Type of Place <span class="text-[#C84B31]">*</span>
                     </label>
                     <select id="donor-category" class="bhoj-input text-sm bg-white">
@@ -197,7 +200,7 @@
                   </div>
 
                   <div>
-                    <label for="diet-type" class="block text-xs font-bold uppercase tracking-wider text-[#525B55] mb-1.5">
+                    <label for="diet-type" class="block text-xs font-bold uppercase tracking-wider text-[#525B55] mb-2">
                       Food Category <span class="text-[#C84B31]">*</span>
                     </label>
                     <select id="diet-type" class="bhoj-input text-sm bg-white">
@@ -209,7 +212,7 @@
                   </div>
 
                   <div>
-                    <label for="contact-person" class="block text-xs font-bold uppercase tracking-wider text-[#525B55] mb-1.5">
+                    <label for="contact-person" class="block text-xs font-bold uppercase tracking-wider text-[#525B55] mb-2">
                       Contact Person <span class="text-[#C84B31]">*</span>
                     </label>
                     <input id="contact-person" type="text" required placeholder="e.g. Sunil Manchanda" class="bhoj-input text-sm">
@@ -220,7 +223,7 @@
                   </div>
 
                   <div>
-                    <label for="contact-phone" class="block text-xs font-bold uppercase tracking-wider text-[#525B55] mb-1.5">
+                    <label for="contact-phone" class="block text-xs font-bold uppercase tracking-wider text-[#525B55] mb-2">
                       Phone Number <span class="text-[#C84B31]">*</span>
                     </label>
                     <input id="contact-phone" type="tel" required placeholder="e.g. +91 98101 23450" class="bhoj-input text-sm font-mono">
@@ -290,7 +293,7 @@
                 <!-- Servings with Live Readout -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
                   <div>
-                    <div class="flex items-center justify-between mb-1.5">
+                    <div class="flex items-center justify-between mb-2">
                       <label for="servings-input" class="text-xs font-bold uppercase tracking-wider text-[#525B55]">
                         Quantity (Servings) <span class="text-[#C84B31]">*</span>
                       </label>
@@ -325,7 +328,7 @@
 
                 <!-- Detailed Items Description -->
                 <div>
-                  <label for="food-items-desc" class="block text-xs font-bold uppercase tracking-wider text-[#525B55] mb-1.5">
+                  <label for="food-items-desc" class="block text-xs font-bold uppercase tracking-wider text-[#525B55] mb-2">
                     List of Food Items & Dishes <span class="text-[#C84B31]">*</span>
                   </label>
                   <textarea id="food-items-desc" rows="2" required placeholder="e.g. Paneer curry, dal makhani, steamed rice, rotis, gulab jamun (packed in clean foil trays)" class="bhoj-input text-xs sm:text-sm"></textarea>
@@ -338,11 +341,11 @@
                 <!-- Time & Shelf Life Slider -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label for="prepared-time" class="block text-xs font-bold uppercase tracking-wider text-[#525B55] mb-1.5">
+                    <label for="prepared-time" class="block text-xs font-bold uppercase tracking-wider text-[#525B55] mb-2">
                       When Was It Cooked / Prepared? <span class="text-[#C84B31]">*</span>
                     </label>
                     <input id="prepared-time" type="datetime-local" class="bhoj-input text-xs sm:text-sm font-mono">
-                    <div class="flex items-center gap-2 mt-1.5 text-[11px]">
+                    <div class="flex items-center gap-2 mt-2 text-[11px]">
                       <button type="button" id="btn-cooked-just-now" class="text-[#1B4332] font-semibold underline">Just now</button>
                       <span class="text-[#DCD9D0]">&bull;</span>
                       <button type="button" id="btn-cooked-1hr" class="text-[#525B55] hover:text-[#141E18] underline">1 hr ago</button>
@@ -352,7 +355,7 @@
                   </div>
 
                   <div>
-                    <div class="flex items-center justify-between mb-1.5">
+                    <div class="flex items-center justify-between mb-2">
                       <label for="shelf-life" class="text-xs font-bold uppercase tracking-wider text-[#525B55]">
                         Safe to Eat For: <span id="shelf-life-display" class="font-mono text-[#1B4332] text-sm font-bold">4 Hours</span>
                       </label>
@@ -376,7 +379,7 @@
                 <!-- Packaging and Holding Temperature -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label for="packaging-type" class="block text-xs font-bold uppercase tracking-wider text-[#525B55] mb-1.5">
+                    <label for="packaging-type" class="block text-xs font-bold uppercase tracking-wider text-[#525B55] mb-2">
                       How Is It Packed? <span class="text-[#C84B31]">*</span>
                     </label>
                     <select id="packaging-type" class="bhoj-input text-xs sm:text-sm bg-white">
@@ -389,7 +392,7 @@
                   </div>
 
                   <div>
-                    <label for="temperature-input" class="block text-xs font-bold uppercase tracking-wider text-[#525B55] mb-1.5">
+                    <label for="temperature-input" class="block text-xs font-bold uppercase tracking-wider text-[#525B55] mb-2">
                       Current Temperature <span class="text-[#C84B31]">*</span>
                     </label>
                     <input id="temperature-input" type="text" value="68°C" placeholder="e.g. 68°C (Hot) or 18°C (Normal)" class="bhoj-input text-xs sm:text-sm font-mono">
@@ -468,7 +471,7 @@
                 <input type="hidden" id="donor-lng" value="77.2190">
 
                 <div>
-                  <label for="donor-address" class="block text-xs font-bold uppercase tracking-wider text-[#525B55] mb-1.5">
+                  <label for="donor-address" class="block text-xs font-bold uppercase tracking-wider text-[#525B55] mb-2">
                     Full Street Address & Gate Instructions <span class="text-[#C84B31]">*</span>
                   </label>
                   <input id="donor-address" type="text" required value="Barakhamba Road, Connaught Place, New Delhi" placeholder="e.g. Gate No. 3 Basement Loading Dock, Near Security Desk" class="bhoj-input text-xs sm:text-sm">
@@ -635,13 +638,16 @@
                   </span>
                 </div>
 
-                <div class="space-y-1.5 pt-1">
-                  <div class="flex items-center gap-2">
+                <div class="space-y-2 pt-1">
+                  <div class="flex items-center gap-2 flex-wrap">
                     <span id="preview-badge-type" class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#E8F3EE] text-[#1B4332] border border-[#A3C9B8]">
                       Cooked Meals
                     </span>
                     <span id="preview-badge-diet" class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#EFECE6] text-[#525B55]">
                       Vegetarian
+                    </span>
+                    <span id="preview-temp-badge" class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#FEF3C7] text-[#B45309] border border-[#FDE68A]">
+                      Temp: <span id="preview-temp-tag">68°C</span>
                     </span>
                   </div>
                   <p id="preview-description" class="text-xs text-[#525B55] line-clamp-2 italic font-sans py-1 border-l-2 border-[#DCD9D0] pl-2.5">
@@ -652,19 +658,23 @@
                 <!-- Perforated Ticket Divider -->
                 <div class="ticket-perforation"></div>
 
-                <!-- Hairline-Divided 3-Column Metadata Strip (Zero Nested Sub-Boxes) -->
-                <div class="grid grid-cols-3 divide-x divide-[#DCD9D0] border-y border-[#DCD9D0] py-2.5 text-center font-mono text-xs">
-                  <div class="px-2">
+                <!-- Hairline-Divided 4-Column Metadata Strip (Zero Nested Sub-Boxes) -->
+                <div class="grid grid-cols-4 divide-x divide-[#DCD9D0] border-y border-[#DCD9D0] py-2 text-center font-mono text-xs">
+                  <div class="px-1.5 sm:px-2">
                     <div class="text-[9px] uppercase tracking-wider text-[#525B55]">Quantity</div>
-                    <div id="preview-servings" class="font-bold text-sm text-[#141E18] tabular-nums mt-0.5">120 serv</div>
+                    <div id="preview-servings" class="font-bold text-xs sm:text-sm text-[#141E18] tabular-nums mt-0.5">120 serv</div>
                   </div>
-                  <div class="px-2">
+                  <div class="px-1.5 sm:px-2">
                     <div class="text-[9px] uppercase tracking-wider text-[#525B55]">Est. Weight</div>
-                    <div id="preview-weight" class="font-bold text-sm text-[#C84B31] tabular-nums mt-0.5">54.0 kg</div>
+                    <div id="preview-weight" class="font-bold text-xs sm:text-sm text-[#C84B31] tabular-nums mt-0.5">54.0 kg</div>
                   </div>
-                  <div class="px-2">
+                  <div class="px-1.5 sm:px-2">
                     <div class="text-[9px] uppercase tracking-wider text-[#525B55]">Safe For</div>
-                    <div id="preview-expiry" class="font-bold text-sm text-[#1B4332] tabular-nums mt-0.5">4h left</div>
+                    <div id="preview-expiry" class="font-bold text-xs sm:text-sm text-[#1B4332] tabular-nums mt-0.5">4h left</div>
+                  </div>
+                  <div class="px-1.5 sm:px-2">
+                    <div class="text-[9px] uppercase tracking-wider text-[#525B55]">Hold Temp</div>
+                    <div id="preview-temp" class="font-bold text-xs sm:text-sm text-[#B45309] tabular-nums mt-0.5">68°C</div>
                   </div>
                 </div>
 
